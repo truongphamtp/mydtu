@@ -1,5 +1,6 @@
 // Dựng trang web từ noi-dung.mjs. Chạy: node tao-trang.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { APP, BAI, CAI, DANG_KY, DONG_NGHIA, HOI, RIENG, LIEN_HE, MOI, NGAY, TAI, TIM_NHIEU, TINH_NANG } from './noi-dung.mjs';
 
 const HE = { windows: 'Windows', macos: 'macOS', android: 'Android' };
@@ -9,10 +10,23 @@ const neo = (s) => bo(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replac
 const bai = (ma) => { const b = BAI.find((x) => x.ma === ma); if (!b) throw new Error('Không có bài ' + ma); return b; };
 const phut = (b) => Math.max(1, Math.round(bo(b.phan.flat().join(' ')).split(/\s+/).length / 200));
 
+// Gắn mã theo nội dung file để trình duyệt không giữ bản cũ khi thay ảnh
+const ma = {};
+const v = (f) => `${f}?v=${ma[f] ??= createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8)}`;
+// Ảnh chụp có hai cỡ: <tên>.webp cho màn hình nét cao, <tên>-1x.webp đúng cỡ thật cho màn hình thường
+const rong = (f) => (f.startsWith('and-') ? 390 : f.startsWith('de-') ? 1280 : 1240);
+const net = (html) => html
+  .replace(/<img src="((?:\.\.\/)?)anh\/([\w-]+)\.webp"/g, (_, g, f) => {
+    const w = rong(f), h = f.startsWith('and-') ? 800 : w * 0.625;
+    return `<img src="${g}${v(`anh/${f}-1x.webp`)}" srcset="${g}${v(`anh/${f}-1x.webp`)} 1x, ${g}${v(`anh/${f}.webp`)} 1.01x" width="${w}" height="${h}"`;
+  })
+  .replace(/href="((?:\.\.\/)?)(anh\/[\w-]+\.webp)"/g, (_, g, f) => `href="${g}${v(f)}"`)
+  .replace(/(href|src)="((?:\.\.\/)?)(style\.css|trang\.js)"/g, (_, t, g, f) => `${t}="${g}${v(f)}"`);
+
 function trang({ file, ten, tom, than, dang = '', lop = '' }) {
   const g = file.includes('/') ? '../' : '';
   const nav = [['lop-hoc.html', 'Quản lý lớp học'], ['de-thi.html', 'Quản lý đề thi'], ['tai-ve.html', 'Tải về'], ['blog/index.html', 'Blog hướng dẫn']];
-  writeFileSync(file, `<!DOCTYPE html>
+  writeFileSync(file, net(`<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -38,7 +52,7 @@ ${than(g)}
 <script src="${g}trang.js"></script>
 </body>
 </html>
-`);
+`));
 }
 
 const the = (b, g) => `<a class="post ${b.app}" href="${g}blog/${b.ma}.html" data-app="${b.app}" data-tim="${esc(neo([b.ten, b.tom, b.nhom, APP[b.app].ten, ...b.phan.map((p) => p[0])].join(' ')).replace(/-/g, ' '))}"><span class="thumb"><img src="${g}anh/${b.anh}.webp" alt="" loading="lazy"></span><small>${APP[b.app].ten} · ${b.nhom}</small><b>${b.ten}</b><span>${b.tom}</span></a>`;
@@ -73,7 +87,7 @@ for (const [k, a] of Object.entries(APP)) {
   trang({
     file: `${k}.html`, ten: a.ten, tom: `${a.ten}: ${a.tom}`, dang: `${k}.html`, lop: k,
     than: (g) => `<section class="band hero"><div><img class="ico" src="anh/${a.icon}" alt=""><h1>${a.ten}</h1><p>${a.tom}</p><p class="act"><a class="btn" href="tai-ve.html">${DANG_KY && Object.values(TAI[k]).some(Boolean) ? `Tải bản ${a.ban}` : 'Cách cài đặt'}</a><a href="blog/${ds[0].ma}.html">Bắt đầu sử dụng</a></p><p class="os">${Object.values(a.he).map((x) => x.split('. ')[0]).join('. ')}.</p></div></section>
-${TINH_NANG[k].map(([t, m, f, c, b]) => `<section class="band feat"><div><div><h2>${t}</h2><p>${m}</p><a href="blog/${bai(b).ma}.html">Hướng dẫn: ${bai(b).ten}</a></div><figure><img src="anh/${f}.webp" alt="${c}" loading="lazy"></figure></div></section>`).join('\n')}
+${TINH_NANG[k].map(([t, m, f, c, b]) => `<section class="band feat"><div><div><h2>${t}</h2><div><p>${m}</p><a href="blog/${bai(b).ma}.html">Hướng dẫn: ${bai(b).ten}</a></div></div><figure><a href="anh/${f}.webp"><img src="anh/${f}.webp" alt="${c}" loading="lazy"></a></figure></div></section>`).join('\n')}
 ${k === 'lop-hoc' ? `<section class="band soft"><div class="mob"><div><h2>Mang theo lớp trên điện thoại</h2><p>Bản Android có cùng tính năng, bố cục riêng cho màn hình nhỏ. Đăng nhập Google để hai máy luôn khớp nhau và mời người dạy cùng.</p><a href="blog/dung-tren-android.html">Hướng dẫn: ${bai('dung-tren-android').ten}</a></div><div class="phones"><figure><img src="anh/and-diem-danh.webp" alt="Điểm danh trên điện thoại"></figure><figure><img src="anh/and-lop.webp" alt="Danh sách lớp trên điện thoại"></figure></div></div></section>` : `<section class="band soft"><div class="two"><h2>Không kết nối Internet</h2><div><p>Câu hỏi, đáp án và đề chỉ nằm trên máy của bạn. Ứng dụng không cần tài khoản và không gửi dữ liệu đi đâu. Dữ liệu và bản sao lưu không được mã hoá, nên hãy đặt mật khẩu cho máy.</p><a href="blog/chuyen-may-de-thi.html">Hướng dẫn: ${bai('chuyen-may-de-thi').ten}</a></div></div></section>`}
 <section class="band"><div><h2>Tất cả bài hướng dẫn</h2><ul class="list">${ds.map((b) => `<li><a href="blog/${b.ma}.html">${b.ten}</a><span>${b.tom}</span></li>`).join('')}</ul><p class="mute">Ảnh chụp dùng dữ liệu minh hoạ.</p></div></section>`,
   });

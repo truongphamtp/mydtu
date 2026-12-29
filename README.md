@@ -23,3 +23,7 @@ Người tải phải nhập email. Email được lưu vào một Google Sheet 
 **Báo bản mới:** mở Google Sheet, vào menu **Báo bản mới**, chọn ứng dụng, nhập số phiên bản và điểm mới. Gmail thường gửi được khoảng 100 thư mỗi ngày; nếu còn người chưa nhận, hôm sau chạy lại với cùng số phiên bản.
 
 Bộ cài nằm trong kho công khai, nên bước nhập email chỉ áp dụng khi tải từ trang web.
+
+## Ảnh chụp màn hình
+
+Mỗi ảnh có hai file webp không nén mất nét: `<tên>.webp` (gấp đôi, cho màn hình nét cao) và `<tên>-1x.webp` (đúng cỡ thật). Trang hiện ảnh ở 100% cỡ thật, đừng thu nhỏ vì chữ sẽ mờ. Mã `?v=` tự đổi khi thay ảnh.
