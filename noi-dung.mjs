@@ -2,9 +2,11 @@
 
 /** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". */
 export const TAI = {
-  'lop-hoc': { windows: '', macos: '', android: '' },
+  'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.1.0.exe', macos: 'tai/QuanLyLopHoc-1.1.0-mac.dmg', android: 'tai/QuanLyLopHoc-1.1.0.apk' },
   'de-thi': { windows: '', macos: '', android: null }, // null = chưa có bản này
 };
+// Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
+export const DANG_KY = '';
 export const LIEN_HE = 'https://github.com/truongphamtp/quan-ly-lop-hoc-web/issues';
 export const NGAY = '29/12/2026';
 

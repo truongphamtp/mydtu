@@ -114,3 +114,33 @@
   const moCau = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
   addEventListener('hashchange', moCau); moCau();
 }
+
+{
+  // Nhập email trước khi tải. Lưu được email rồi mới bắt đầu tải.
+  const xin = document.getElementById('xin');
+  if (xin) {
+    const form = document.getElementById('xin-form'), email = document.getElementById('email'), bao = document.getElementById('xin-bao'), nut = form.querySelector('.chinh');
+    let chon;
+    const nho = (v) => { try { if (v) localStorage.setItem('email', v); return localStorage.getItem('email') || ''; } catch { return ''; } };
+    document.querySelectorAll('[data-tai]').forEach((b) => b.addEventListener('click', () => {
+      chon = b.dataset; bao.textContent = ''; email.value ||= nho();
+      document.getElementById('xin-ten').textContent = `Tải ${window.TIM.app[chon.app]} cho ${b.textContent.replace('Tải cho ', '')}`;
+      xin.showModal(); email.focus();
+    }));
+    document.getElementById('xin-dong').addEventListener('click', () => xin.close());
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { tai, app, he } = chon;
+      nut.disabled = true; nut.textContent = 'Đang lưu…'; bao.textContent = '';
+      try {
+        // Gửi dạng chữ thường để Apps Script nhận được từ trang khác
+        const tra = await (await fetch(form.dataset.gui, { method: 'POST', body: JSON.stringify({ email: email.value.trim(), app, he }), signal: AbortSignal.timeout(20000) })).json();
+        if (tra.ok) {
+          nho(email.value.trim()); xin.close();
+          const a = document.createElement('a'); a.href = tai; a.download = ''; document.body.append(a); a.click(); a.remove();
+        } else bao.textContent = tra.loi === 'email' ? 'Email này chưa đúng. Bạn kiểm tra lại giúp nhé.' : 'Chưa lưu được email. Bạn thử lại sau ít phút.';
+      } catch { bao.textContent = 'Chưa kết nối được. Bạn kiểm tra mạng rồi bấm Tải về lần nữa.'; }
+      nut.disabled = false; nut.textContent = 'Tải về';
+    });
+  }
+}
