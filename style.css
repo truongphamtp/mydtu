@@ -63,3 +63,4 @@ dialog form{display:flex;gap:10px;padding:14px;border-bottom:1px solid var(--lin
 @media(max-width:900px){.feat>div,.mob,.two,.read{grid-template-columns:minmax(0,1fr)}.toc{position:static;background:var(--soft);padding:16px 20px;border-radius:8px}.tabs{grid-template-columns:minmax(0,1fr)}.term{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){body{font-size:16px}.duo{grid-template-columns:minmax(0,1fr)}.list{columns:1}.term{grid-template-columns:minmax(0,1fr)}.phones figure{flex-basis:calc(50% - 10px)}.phones img{border-width:4px;border-radius:16px}.top nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 16px}.home{min-height:38px}.mo span{display:none}html{scroll-padding-top:112px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h3{font-size:20px;margin:26px 0 8px}

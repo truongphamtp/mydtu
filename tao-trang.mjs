@@ -1,6 +1,6 @@
 // Dựng trang web từ noi-dung.mjs. Chạy: node tao-trang.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { APP, BAI, CAI, DANG_KY, DONG_NGHIA, HOI, LIEN_HE, NGAY, TAI, TIM_NHIEU, TINH_NANG } from './noi-dung.mjs';
+import { APP, BAI, CAI, DANG_KY, DONG_NGHIA, HOI, RIENG, LIEN_HE, NGAY, TAI, TIM_NHIEU, TINH_NANG } from './noi-dung.mjs';
 
 const HE = { windows: 'Windows', macos: 'macOS', android: 'Android' };
 const bo = (s) => s.replace(/<[^>]+>/g, '');
@@ -32,7 +32,7 @@ function trang({ file, ten, tom, than, dang = '', lop = '' }) {
 ${than(g)}
 </main>
 <footer class="band foot"><div><p><b>Dành cho giảng viên Đại học Duy Tân.</b> Truongpham phát triển. Đây không phải trang thông tin chính thức của trường.</p>
-<p><a href="${g}tai-ve.html">Tải về</a><a href="${g}blog/index.html">Blog hướng dẫn</a><a href="${APP['lop-hoc'].rieng}">Riêng tư: Quản lý lớp học</a><a href="${APP['de-thi'].rieng}">Riêng tư: Quản lý đề thi</a><a href="${LIEN_HE}">Góp ý, báo lỗi</a></p></div></footer>
+<p><a href="${g}tai-ve.html">Tải về</a><a href="${g}blog/index.html">Blog hướng dẫn</a><a href="${g}rieng-tu.html">Chính sách riêng tư</a><a href="${LIEN_HE}">Góp ý, báo lỗi</a></p></div></footer>
 <dialog id="hop" aria-label="Tìm tính năng"><form method="dialog"><input id="hoi" type="search" placeholder="Bạn muốn làm gì?" aria-label="Tìm tính năng" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="kq"><button>Đóng</button></form><p id="bao" role="status"></p><div id="kq" role="listbox" aria-label="Kết quả"></div></dialog>
 <script src="${g}tim-kiem.js" data-goc="${g}"></script>
 <script src="${g}trang.js"></script>
@@ -89,6 +89,13 @@ ${DANG_KY ? `<dialog id="xin" aria-labelledby="xin-ten"><form id="xin-form" data
 });
 
 trang({
+  file: 'rieng-tu.html', ten: 'Chính sách riêng tư', tom: 'Quản lý lớp học, Quản lý đề thi và trang web này lưu dữ liệu gì, ở đâu, ai xem được.', dang: '',
+  than: () => `<section class="band intro"><div><h1>Chính sách riêng tư</h1><p>Cập nhật ${NGAY}.</p></div></section>
+<section class="band"><div class="read"><nav class="toc" aria-label="Trong trang này"><b>Trong trang này</b><a href="#lop-hoc">Quản lý lớp học</a><a href="#de-thi">Quản lý đề thi</a><a href="#email">Email khi tải ứng dụng</a><a href="#lien-he">Liên hệ</a></nav>
+<article><h2 id="lop-hoc">Quản lý lớp học</h2>${RIENG['lop-hoc']}<h2 id="de-thi">Quản lý đề thi</h2>${RIENG['de-thi']}<h2 id="email">Email khi tải ứng dụng</h2>${RIENG.email}<h2 id="lien-he">Liên hệ</h2><p>Gửi câu hỏi tại <a href="${LIEN_HE}">trang góp ý trên GitHub</a>. Trang đó công khai, bạn đừng gửi thông tin sinh viên hay nội dung đề thi.</p></article></div></section>`,
+});
+
+trang({
   file: 'blog/index.html', ten: 'Blog hướng dẫn', tom: 'Hướng dẫn chi tiết từng tính năng của Quản lý lớp học và Quản lý đề thi, tìm theo từ khoá hoặc lọc theo ứng dụng.', dang: 'blog/index.html',
   than: (g) => `<section class="band intro"><div><h1>Blog hướng dẫn</h1><p>Mỗi bài đi hết một tính năng, có ảnh màn hình và từng bước làm.</p>
 <div class="find"><input id="tim" type="search" placeholder="Tìm bài, ví dụ: sổ đầu bài" aria-label="Tìm bài hướng dẫn"><div role="group" aria-label="Lọc theo ứng dụng"><button data-loc="" aria-pressed="true">Tất cả</button><button data-loc="lop-hoc" aria-pressed="false">Quản lý lớp học</button><button data-loc="de-thi" aria-pressed="false">Quản lý đề thi</button></div></div></div></section>
@@ -119,4 +126,4 @@ const muc = [
   return k.length ? { ...m, k: k.join(' ') } : m;
 });
 writeFileSync('tim-kiem.js', `// Tạo tự động từ noi-dung.mjs, không sửa tay\nwindow.TIM = {\n  goc: document.currentScript.dataset.goc,\n  app: ${JSON.stringify(Object.fromEntries(Object.entries(APP).map(([k, a]) => [k, a.ten])))},\n  nhieu: ${JSON.stringify(TIM_NHIEU)},\n  muc: [\n${muc.map((m) => '    ' + JSON.stringify(m)).join(',\n')},\n  ],\n};\n`);
-console.log(`Đã dựng ${4 + 1 + BAI.length} trang.`);
+console.log(`Đã dựng ${5 + 1 + BAI.length} trang.`);

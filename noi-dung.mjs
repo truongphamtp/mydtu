@@ -15,13 +15,11 @@ export const APP = {
     ten: 'Quản lý lớp học', ban: '1.1.0', icon: 'icon-lop-hoc.svg',
     he: { windows: 'Windows 10, 11', macos: 'macOS 11 trở lên', android: 'Điện thoại và máy tính bảng' },
     tom: 'Điểm danh, tính điểm, chia nhóm, rồi xuất điểm, sổ đầu bài và phiếu kê khối lượng theo mẫu của trường.',
-    rieng: 'https://truongphamtp.github.io/quan-ly-lop-hoc-web/privacy.html',
   },
   'de-thi': {
     ten: 'Quản lý đề thi', ban: '1.4.1', icon: 'icon-de-thi.png',
     he: { windows: 'Windows 10 trở lên, 64-bit', macos: 'macOS 11 trở lên. Xem loại chip: menu Apple, About This Mac' },
     tom: 'Lưu câu hỏi theo môn, bốc đề theo dạng và điểm, xuất Word bốn mã đề kèm đáp án.',
-    rieng: 'https://claude.ai/artifact/Uirhra1aVYaowL4zG2NHRc',
   },
 };
 
@@ -223,7 +221,7 @@ export const BAI = [
     phan: [
       ['Chuyển sang máy khác', buoc('Trên máy cũ, mở <b>Mẫu và sao lưu</b> và bấm <b>Sao lưu</b>.', 'Chép file sao lưu sang máy mới bằng USB hoặc nơi lưu trữ riêng của bạn.', 'Trên máy mới, bấm <b>Khôi phục từ bản sao lưu</b> và chọn file đó.') + '<p>Cách này dùng được giữa Windows và macOS.</p>'],
       ['Bảo vệ file sao lưu', luu('File sao lưu không được mã hoá. Ai có file đều đọc được câu hỏi và đáp án. Đừng gửi qua nhóm chat chung.') + '<p>Đặt mật khẩu cho máy và cất bản sao ở nơi chỉ bạn mở được.</p>'],
-      ['Khi nào nên sao lưu', '<ul><li>Sau khi nhập một lượng lớn câu hỏi.</li><li>Sau mỗi lần xuất đề chính thức.</li><li>Trước khi gỡ ứng dụng. Gỡ bản cài từ Microsoft Store sẽ xoá dữ liệu trên máy.</li></ul>'],
+      ['Khi nào nên sao lưu', '<ul><li>Sau khi nhập một lượng lớn câu hỏi.</li><li>Sau mỗi lần xuất đề chính thức.</li><li>Trước khi gỡ ứng dụng.</li></ul>'],
     ],
   },
 ];
@@ -232,7 +230,7 @@ export const HOI = [
   ['Ai được dùng hai ứng dụng này?', 'Giảng viên Đại học Duy Tân. Các mẫu biểu, mã lớp và quy trình xuất file đều làm theo cách làm việc của trường. Vui lòng không chuyển bộ cài ra ngoài.'],
   ['Dữ liệu sinh viên và đề thi nằm ở đâu?', 'Trên máy của bạn. Quản lý đề thi không kết nối Internet. Quản lý lớp học chỉ đưa lớp lên Google Drive của chính bạn khi bạn đăng nhập.'],
   ['Ứng dụng có tự đẩy điểm hoặc đề lên MyDTU không?', 'Không. Ứng dụng tạo file đúng dạng, bạn tự tải file lên hệ thống.'],
-  ['Cập nhật bản mới có mất dữ liệu không?', 'Không, khi bạn cài đè lên bản cũ. Bạn vẫn nên sao lưu trước. Nếu đổi giữa bản cài trực tiếp và bản Microsoft Store thì cần chuyển dữ liệu bằng file sao lưu.'],
+  ['Cập nhật bản mới có mất dữ liệu không?', 'Không, khi bạn cài đè lên bản cũ. Bạn vẫn nên sao lưu trước.'],
 ];
 
 export const CAI = {
@@ -252,3 +250,19 @@ export const DONG_NGHIA = [
   ['bảo mật', 'riêng tư', 'mật khẩu', 'mã hoá'], ['Hoàn tác', 'undo', 'bấm nhầm'], ['thay', 'đổi logo', 'sửa logo'],
 ];
 export const TIM_NHIEU = ['dán điểm từ Excel', 'trộn đề', 'dạy chung', 'sổ đầu bài', 'sao lưu', 'cài trên Mac'];
+
+// Trang riêng tư (rieng-tu.html): [tiêu đề, nội dung]
+export const RIENG = {
+  'lop-hoc': `<p>Dữ liệu nằm trên máy của bạn và, nếu bạn đăng nhập Google, trên Google Drive của bạn. Người làm ứng dụng không có máy chủ và không nhận được dữ liệu nào.</p>
+<h3>Ứng dụng lưu những gì</h3><ul><li>Dữ liệu lớp bạn nhập: tên, mã và ngày sinh sinh viên, điểm danh, điểm, nhóm, nội dung buổi dạy.</li><li>Thông tin giảng viên để in lên sổ đầu bài và phiếu kê. Phần này chỉ lưu trên máy, trừ khi bạn tự gửi file đi.</li><li>Khi đăng nhập Google: địa chỉ Gmail và mã phiên đăng nhập, lưu trên máy bạn. Ứng dụng không biết mật khẩu Google của bạn.</li></ul>
+<h3>Dữ liệu trên Google Drive</h3><p>Ứng dụng chỉ xin quyền <code>drive.file</code>, để tạo thư mục “Quản lý lớp học”, lưu và đồng bộ các file lớp, chia sẻ lớp với người bạn mời và mở lớp người khác chia sẻ cho bạn. Ứng dụng không xem được các file khác trong Drive của bạn.</p>
+<h3>Ai xem được dữ liệu</h3><p>Chỉ bạn và những người bạn mời dạy chung lớp. Người được mời xem và sửa được toàn bộ dữ liệu của lớp đó, và hai bên thấy địa chỉ Gmail của nhau. Dữ liệu không được bán, không dùng cho quảng cáo, không dùng để huấn luyện trí tuệ nhân tạo và không gửi cho bên nào khác. Ứng dụng không thu thập số liệu sử dụng.</p>
+<h3>Xoá dữ liệu và rút quyền</h3><ul><li>Đăng xuất sẽ xoá phiên đăng nhập trên máy và yêu cầu Google huỷ quyền. Bạn cũng rút quyền được tại <a href="https://myaccount.google.com/permissions">trang tài khoản Google</a>.</li><li>File trên Drive vẫn còn sau khi đăng xuất. Bạn xoá chúng trong Google Drive như file bình thường.</li><li>Hãy lưu bản sao trước khi gỡ ứng dụng nếu còn cần dữ liệu.</li></ul>
+<p>Việc dùng và chuyển thông tin nhận từ Google API tuân theo <a href="https://developers.google.com/terms/api-services-user-data-policy">Chính sách dữ liệu người dùng của Google API Services</a>, gồm cả yêu cầu Limited Use.</p>`,
+  'de-thi': `<p>Ứng dụng không thu thập dữ liệu của bạn. Mọi thứ bạn nhập chỉ nằm trên máy tính của bạn, và ứng dụng không kết nối Internet.</p>
+<h3>Ứng dụng lưu những gì</h3><ul><li>Môn học, dạng câu hỏi, câu hỏi, đáp án và hình ảnh trong câu hỏi.</li><li>Thông tin in trên đề: tên trường, khoa, bộ môn, lớp, tên giảng viên, tên trưởng bộ môn, logo.</li><li>Lịch sử các đề đã xuất, file mẫu Word riêng và các lựa chọn cài đặt.</li></ul>
+<h3>File trên máy</h3><p>Ứng dụng chỉ mở những file bạn chọn. File Word và Excel xuất ra có ghi tên giảng viên và tên môn học trong phần thuộc tính, người nhận file có thể xem được.</p>
+<h3>Bảo vệ dữ liệu</h3><p>Dữ liệu và bản sao lưu không được mã hoá. Người dùng được máy của bạn, hoặc có bản sao lưu, có thể đọc nội dung. Bạn nên đặt mật khẩu cho máy và cất bản sao lưu ở nơi an toàn.</p>
+<h3>Xoá dữ liệu</h3><ul><li>Bạn xoá được từng câu hỏi, từng đề đã xuất hoặc cả môn học ngay trong ứng dụng.</li><li>File đề thi và bản sao lưu đã lưu ra ngoài vẫn còn, và bạn tự xoá khi không cần.</li><li>Hãy sao lưu trước khi gỡ ứng dụng nếu còn cần dữ liệu.</li></ul>`,
+  email: `<p>Khi tải ứng dụng, bạn để lại email để nhận bản cập nhật tính năng mới và sửa lỗi. Email, ứng dụng, nền tảng bạn tải và ngày đăng ký được lưu trong Google Sheet của người phát triển. Mỗi thư đều có link ngừng nhận.</p>`,
+};
