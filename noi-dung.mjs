@@ -19,7 +19,7 @@ export const APP = {
   },
   'de-thi': {
     ten: 'Quản lý đề thi', ban: '1.4.0', icon: 'icon-de-thi.png',
-    he: { windows: 'Windows', macos: 'macOS 11 trở lên, chip Intel và Apple', android: 'Chưa có bản Android' },
+    he: { windows: 'Windows 10 trở lên, 64-bit', macos: 'macOS 11 trở lên, chip Intel và Apple', android: 'Chưa có bản Android' },
     tom: 'Lưu câu hỏi theo môn, bốc đề theo dạng và điểm, xuất Word bốn mã đề kèm đáp án.',
     rieng: 'https://claude.ai/artifact/Uirhra1aVYaowL4zG2NHRc',
   },
