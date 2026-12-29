@@ -124,7 +124,7 @@
     const nho = (v) => { try { if (v) localStorage.setItem('email', v); return localStorage.getItem('email') || ''; } catch { return ''; } };
     document.querySelectorAll('[data-tai]').forEach((b) => b.addEventListener('click', () => {
       chon = b.dataset; bao.textContent = ''; email.value ||= nho();
-      document.getElementById('xin-ten').textContent = `Tải ${window.TIM.app[chon.app]} cho ${b.textContent.replace('Tải cho ', '')}`;
+      document.getElementById('xin-ten').textContent = `Tải ${window.TIM.app[chon.app]} cho ${chon.ten}`;
       xin.showModal(); email.focus();
     }));
     document.getElementById('xin-dong').addEventListener('click', () => xin.close());

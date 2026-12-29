@@ -1,9 +1,9 @@
 // Toàn bộ nội dung trang web. Sửa ở đây rồi chạy: node tao-trang.mjs
 
-/** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". */
+/** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". Nhiều file cho một máy thì viết { 'chip Apple': '…', 'chip Intel': '…' }. */
 export const TAI = {
   'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.1.0.exe', macos: 'tai/QuanLyLopHoc-1.1.0-mac.dmg', android: 'tai/QuanLyLopHoc-1.1.0.apk' },
-  'de-thi': { windows: 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/CaiDat-QuanLyDeThi-1.4.1.zip', macos: '', android: null }, // null = chưa có bản này
+  'de-thi': { windows: 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/CaiDat-QuanLyDeThi-1.4.1.zip', macos: { 'chip Apple': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Apple.tar.xz', 'chip Intel': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Intel.tar.xz' }, android: null }, // null = chưa có bản này
 };
 // Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
 export const DANG_KY = 'https://script.google.com/macros/s/AKfycbzcelwgnTzO9J3rvI7ErrBFdPSpoAGSZX9CqkmJqpODh9DSFE5CwNeAg3ESEkVjjCRJ/exec';
@@ -19,7 +19,7 @@ export const APP = {
   },
   'de-thi': {
     ten: 'Quản lý đề thi', ban: '1.4.1', icon: 'icon-de-thi.png',
-    he: { windows: 'Windows 10 trở lên, 64-bit', macos: 'macOS 11 trở lên, chip Intel và Apple', android: 'Chưa có bản Android' },
+    he: { windows: 'Windows 10 trở lên, 64-bit', macos: 'macOS 11 trở lên. Xem loại chip: menu Apple, About This Mac', android: 'Chưa có bản Android' },
     tom: 'Lưu câu hỏi theo môn, bốc đề theo dạng và điểm, xuất Word bốn mã đề kèm đáp án.',
     rieng: 'https://claude.ai/artifact/Uirhra1aVYaowL4zG2NHRc',
   },
@@ -238,7 +238,7 @@ export const HOI = [
 
 export const CAI = {
   windows: ['Windows', buoc('Tải bộ cài về. Nếu là file .zip thì giải nén trước.', 'Mở file cài và làm theo hướng dẫn trên màn hình.', 'Nếu Windows hiện cảnh báo SmartScreen, hãy chắc rằng file lấy từ trang này, rồi bấm <b>More info</b> và <b>Run anyway</b>.')],
-  macos: ['macOS', buoc('Mở file tải về và kéo ứng dụng vào thư mục <b>Applications</b>.', 'Mở ứng dụng. Lần đầu macOS sẽ chặn vì ứng dụng chưa đăng ký với Apple.', '<b>macOS 15 trở lên:</b> vào <b>System Settings</b>, <b>Privacy &amp; Security</b>, kéo xuống và bấm <b>Open Anyway</b>.', '<b>macOS 11 đến 14:</b> giữ phím Control, bấm vào ứng dụng, rồi chọn <b>Open</b>.') + '<p>Chỉ phải làm một lần cho mỗi bản cài.</p>'],
+  macos: ['macOS', buoc('Mở file tải về. Nếu là file .tar.xz, bấm đúp để giải nén.', 'Kéo ứng dụng vào thư mục <b>Applications</b>.', 'Mở ứng dụng. Lần đầu macOS sẽ chặn vì ứng dụng chưa đăng ký với Apple.', '<b>macOS 15 trở lên:</b> vào <b>System Settings</b>, <b>Privacy &amp; Security</b>, kéo xuống và bấm <b>Open Anyway</b>.', '<b>macOS 11 đến 14:</b> giữ phím Control, bấm vào ứng dụng, rồi chọn <b>Open</b>.') + '<p>Chỉ phải làm một lần cho mỗi bản cài.</p>'],
   android: ['Android', buoc('Tải file .apk về điện thoại và chạm để mở.', 'Nếu máy hỏi, cho phép trình duyệt hoặc ứng dụng quản lý file <b>cài ứng dụng không rõ nguồn gốc</b>.', 'Bấm <b>Cài đặt</b>. Bản mới cài đè lên bản cũ, dữ liệu giữ nguyên.', 'Cài xong, bạn nên tắt lại quyền vừa cho phép.') + '<p>Chỉ có Quản lý lớp học.</p>'],
 };
 
