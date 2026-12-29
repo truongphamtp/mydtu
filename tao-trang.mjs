@@ -1,6 +1,6 @@
 // Dựng trang web từ noi-dung.mjs. Chạy: node tao-trang.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { APP, BAI, CAI, DANG_KY, DONG_NGHIA, HOI, RIENG, LIEN_HE, NGAY, TAI, TIM_NHIEU, TINH_NANG } from './noi-dung.mjs';
+import { APP, BAI, CAI, DANG_KY, DONG_NGHIA, HOI, RIENG, LIEN_HE, MOI, NGAY, TAI, TIM_NHIEU, TINH_NANG } from './noi-dung.mjs';
 
 const HE = { windows: 'Windows', macos: 'macOS', android: 'Android' };
 const bo = (s) => s.replace(/<[^>]+>/g, '');
@@ -83,6 +83,7 @@ trang({
   file: 'tai-ve.html', ten: 'Tải về và cài đặt', tom: 'Tải và cài Quản lý lớp học cho Windows, macOS, Android và Quản lý đề thi cho Windows, macOS.', dang: 'tai-ve.html',
   than: () => `<section class="band intro"><div><h1>Tải về và cài đặt</h1><p>Bộ cài chỉ dành cho giảng viên Đại học Duy Tân.${!DANG_KY || Object.values(TAI).some((x) => Object.values(x).some((y) => y === '')) ? ` Những bản ghi “Chưa mở tải” sẽ có đường tải tại đây. Cần dùng sớm, bạn <a href="${LIEN_HE}">nhắn cho người phát triển</a>.` : ''}</p></div></section>
 <section class="duo dl">${Object.entries(APP).map(([k, a]) => `<div class="${k}"><img class="ico" src="anh/${a.icon}" alt=""><h2>${a.ten}</h2><p>Phiên bản ${a.ban}</p><ul>${Object.keys(a.he).map((h) => `<li><span><b>${HE[h]}</b><small>${a.he[h]}</small></span>${nut(k, h)}</li>`).join('')}</ul></div>`).join('')}</section>
+<section class="band soft"><div><h2 id="diem-moi">Điểm mới</h2><div class="moi">${Object.entries(MOI).map(([k, ds]) => `<div class="${k}">${ds.map(([v, y]) => `<h3>${APP[k].ten} ${v}</h3><ul>${y.map((x) => `<li>${x}</li>`).join('')}</ul>`).join('')}</div>`).join('')}</div></div></section>
 <section class="band"><div><h2>Cách cài trên máy của bạn</h2><div class="tabs" id="cai">${Object.entries(CAI).map(([h, [t, n]]) => `<section id="cai-${h}"><h3>${t}</h3>${n}</section>`).join('')}</div></div></section>
 <section class="band soft"><div class="two"><h2>Chuyển dữ liệu sang máy mới</h2><div><p><b>Quản lý lớp học:</b> đăng nhập Google trên cả hai máy, hoặc lưu file .qll rồi mở ở máy mới. <a href="blog/cap-nhat-danh-sach.html">Xem hướng dẫn</a></p><p><b>Quản lý đề thi:</b> bấm Sao lưu ở máy cũ và Khôi phục từ bản sao lưu ở máy mới. <a href="blog/chuyen-may-de-thi.html">Xem hướng dẫn</a></p></div></div></section>
 ${DANG_KY ? `<dialog id="xin" aria-labelledby="xin-ten"><form id="xin-form" data-gui="${DANG_KY}"><h2 id="xin-ten"></h2><label for="email">Email của bạn</label><input id="email" type="email" required maxlength="120" autocomplete="email" placeholder="ten@example.com"><p>Email dùng để nhận bản cập nhật tính năng mới và sửa lỗi trong tương lai</p><p id="xin-bao" role="alert"></p><div><button class="chinh">Tải về</button><button type="button" id="xin-dong">Đóng</button></div></form></dialog>` : ''}`,
@@ -119,6 +120,7 @@ const muc = [
   ...BAI.flatMap((b) => [{ u: `blog/${b.ma}.html`, t: b.ten, c: b.app, n: b.nhom, x: b.tom, b: 1 },
     ...b.phan.map(([t, n]) => ({ u: `blog/${b.ma}.html#${neo(t)}`, t, c: b.app, n: b.ten, x: chu(n) }))]),
   ...Object.entries(CAI).map(([h, [t, n]]) => ({ u: `tai-ve.html#cai-${h}`, t: `Cài đặt trên ${t}`, c: '', n: 'Tải về và cài đặt', x: chu(n) })),
+  ...Object.entries(MOI).flatMap(([k, ds]) => ds.map(([v, y]) => ({ u: 'tai-ve.html#diem-moi', t: `Điểm mới của bản ${v}`, c: k, n: 'Tải về và cài đặt', x: y.join(' ') }))),
   ...HOI.map(([t, n]) => ({ u: `index.html#${neo(t)}`, t, c: '', n: 'Câu hỏi thường gặp', x: chu(n) })),
 ].map((m) => {
   const co = ` ${neo(`${m.t} ${m.x}`)}-`;

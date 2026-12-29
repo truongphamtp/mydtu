@@ -3,6 +3,7 @@
 Trang giới thiệu và blog hướng dẫn cho **Quản lý lớp học** và **Quản lý đề thi**.
 
 - **Thêm đường tải:** chép bộ cài vào `tai/`, rồi sửa mục `TAI` ở đầu `noi-dung.mjs`.
+- **Ra bản mới:** đổi `TAI`, `ban` trong `APP`, thêm mục vào `MOI`.
 - **Sửa hoặc thêm bài blog:** mục `BAI` trong `noi-dung.mjs`.
 - **Tìm kiếm:** tự lấy từ nội dung. Thêm từ đồng nghĩa ở mục `DONG_NGHIA`.
 - **Dựng lại trang:** `node tao-trang.mjs` (không cần cài gì thêm), rồi commit cả các file `.html`.

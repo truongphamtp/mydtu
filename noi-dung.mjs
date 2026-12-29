@@ -3,7 +3,7 @@
 /** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". Nhiều file cho một máy thì viết { 'chip Apple': '…', 'chip Intel': '…' }. */
 export const TAI = {
   'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.1.0.exe', macos: 'tai/QuanLyLopHoc-1.1.0-mac.dmg', android: 'tai/QuanLyLopHoc-1.1.0.apk' },
-  'de-thi': { windows: 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/CaiDat-QuanLyDeThi-1.4.1.zip', macos: { 'chip Apple': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Apple.tar.xz', 'chip Intel': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Intel.tar.xz' } },
+  'de-thi': { windows: 'tai/CaiDat-QuanLyDeThi-1.4.1.exe', macos: { 'chip Apple': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Apple.tar.xz', 'chip Intel': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Intel.tar.xz' } },
 };
 // Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
 export const DANG_KY = 'https://script.google.com/macros/s/AKfycbzcelwgnTzO9J3rvI7ErrBFdPSpoAGSZX9CqkmJqpODh9DSFE5CwNeAg3ESEkVjjCRJ/exec';
@@ -265,4 +265,10 @@ export const RIENG = {
 <h3>Bảo vệ dữ liệu</h3><p>Dữ liệu và bản sao lưu không được mã hoá. Người dùng được máy của bạn, hoặc có bản sao lưu, có thể đọc nội dung. Bạn nên đặt mật khẩu cho máy và cất bản sao lưu ở nơi an toàn.</p>
 <h3>Xoá dữ liệu</h3><ul><li>Bạn xoá được từng câu hỏi, từng đề đã xuất hoặc cả môn học ngay trong ứng dụng.</li><li>File đề thi và bản sao lưu đã lưu ra ngoài vẫn còn, và bạn tự xoá khi không cần.</li><li>Hãy sao lưu trước khi gỡ ứng dụng nếu còn cần dữ liệu.</li></ul>`,
   email: `<p>Khi tải ứng dụng, bạn để lại email để nhận bản cập nhật tính năng mới và sửa lỗi. Email, ứng dụng, nền tảng bạn tải và ngày đăng ký được lưu trong Google Sheet của người phát triển. Mỗi thư đều có link ngừng nhận.</p>`,
+};
+
+// Điểm mới theo phiên bản, mới nhất ở trên: [phiên bản, [điểm mới…]]
+export const MOI = {
+  'lop-hoc': [['1.1.0', ['Có sẵn mẫu sổ đầu bài mới của trường, cột nội dung bài giảng rộng hơn.', 'Phiếu kê khối lượng in vừa một trang A4, giờ quy định tự về 15, 30, 45.', 'Bảng điểm in đậm các cột chính để dễ đọc.']]],
+  'de-thi': [['1.4.1', ['Bộ cài nhẹ hơn. Bản macOS tách riêng cho chip Apple và chip Intel.', 'Tính năng giữ nguyên như bản 1.4.0. Cài đè lên bản cũ, dữ liệu không đổi.']]],
 };
