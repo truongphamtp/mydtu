@@ -3,7 +3,7 @@
 /** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". */
 export const TAI = {
   'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.1.0.exe', macos: 'tai/QuanLyLopHoc-1.1.0-mac.dmg', android: 'tai/QuanLyLopHoc-1.1.0.apk' },
-  'de-thi': { windows: '', macos: '', android: null }, // null = chưa có bản này
+  'de-thi': { windows: 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/CaiDat-QuanLyDeThi-1.4.1.zip', macos: '', android: null }, // null = chưa có bản này
 };
 // Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
 export const DANG_KY = 'https://script.google.com/macros/s/AKfycbzcelwgnTzO9J3rvI7ErrBFdPSpoAGSZX9CqkmJqpODh9DSFE5CwNeAg3ESEkVjjCRJ/exec';
@@ -18,7 +18,7 @@ export const APP = {
     rieng: 'https://truongphamtp.github.io/quan-ly-lop-hoc-web/privacy.html',
   },
   'de-thi': {
-    ten: 'Quản lý đề thi', ban: '1.4.0', icon: 'icon-de-thi.png',
+    ten: 'Quản lý đề thi', ban: '1.4.1', icon: 'icon-de-thi.png',
     he: { windows: 'Windows 10 trở lên, 64-bit', macos: 'macOS 11 trở lên, chip Intel và Apple', android: 'Chưa có bản Android' },
     tom: 'Lưu câu hỏi theo môn, bốc đề theo dạng và điểm, xuất Word bốn mã đề kèm đáp án.',
     rieng: 'https://claude.ai/artifact/Uirhra1aVYaowL4zG2NHRc',
