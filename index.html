@@ -1,35 +1,41 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Trang web của Truong</title>
-  <style>
-    :root{--bg:#f7f8fb;--accent:#2b6cb0;--text:#222}
-    body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0}
-    header{background:var(--accent);color:#fff;padding:32px 16px;text-align:center}
-    main{max-width:900px;margin:24px auto;padding:0 16px}
-    footer{text-align:center;padding:16px;color:#666}
-    h1,h2{margin:0 0 12px 0}
-  </style>
+<meta charset="utf-8">
+<title>Công cụ giảng viên</title>
+<meta name="claude:search" content="Hai ứng dụng cho giảng viên Đại học Duy Tân: Quản lý lớp học và Quản lý đề thi. Thuộc trang giới thiệu và hướng dẫn hai ứng dụng Quản lý lớp học và Quản lý đề thi cho giảng viên, màu xanh lục đậm và đỏ, có blog hướng dẫn.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hai ứng dụng cho giảng viên Đại học Duy Tân: Quản lý lớp học và Quản lý đề thi.">
+<link rel="icon" href="anh/icon-lop-hoc.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <h1>Xin chào, tôi là Truong</h1>
-    <p>Đây là trang web đầu tiên của tôi trên GitHub Pages.</p>
-  </header>
-  <main>
-    <section>
-      <h2>Giới thiệu</h2>
-      <p>Bạn có thể chỉnh sửa đoạn này để giới thiệu bản thân, dự án, hoặc bất cứ điều gì.</p>
-    </section>
-    <section>
-      <h2>Liên hệ</h2>
-      <p>Email: truong@example.com</p>
-    </section>
-  </main>
-  <footer>
-    <p>© 2026 Truong</p>
-  </footer>
+<body class="">
+<a class="skip" href="#noi-dung">Tới nội dung</a>
+<header class="top"><a class="home" href="index.html"><img src="anh/icon-lop-hoc.svg" alt=""><img src="anh/icon-de-thi.png" alt=""><span>Công cụ giảng viên</span></a>
+<nav aria-label="Trang chính"><a href="lop-hoc.html">Quản lý lớp học</a><a href="de-thi.html">Quản lý đề thi</a><a href="tai-ve.html">Tải về</a><a href="blog/index.html">Blog hướng dẫn</a></nav><button class="mo" data-mo type="button" aria-label="Tìm tính năng">Tìm<span> tính năng</span></button></header>
+<main id="noi-dung">
+<section class="band intro"><div><h1>Bớt giấy tờ sau mỗi giờ dạy</h1><p>Hai ứng dụng dành riêng cho giảng viên Đại học Duy Tân, từ buổi điểm danh đầu kỳ đến đề thi cuối kỳ. Dữ liệu nằm trên máy của bạn.</p>
+<div class="ask"><button data-mo type="button">Bạn muốn làm gì? Gõ tên tính năng</button><p>Hay tìm: <button data-mo="dán điểm từ Excel" type="button">dán điểm từ Excel</button><button data-mo="trộn đề" type="button">trộn đề</button><button data-mo="dạy chung" type="button">dạy chung</button><button data-mo="sổ đầu bài" type="button">sổ đầu bài</button><button data-mo="sao lưu" type="button">sao lưu</button><button data-mo="cài trên Mac" type="button">cài trên Mac</button></p></div></div></section>
+<section class="duo">
+<div class="lop-hoc"><img class="ico" src="anh/icon-lop-hoc.svg" alt=""><h2>Quản lý lớp học</h2><p>Điểm danh, tính điểm, chia nhóm, rồi xuất điểm, sổ đầu bài và phiếu kê khối lượng theo mẫu của trường.</p><p class="act"><a class="btn" href="lop-hoc.html">Xem tính năng</a><a href="blog/index.html#lop-hoc">Đọc hướng dẫn</a></p><p class="os">Windows, macOS, Android</p><div class="win"><img src="anh/lop-diem-danh.webp" alt="Màn hình Quản lý lớp học"></div></div>
+<div class="de-thi"><img class="ico" src="anh/icon-de-thi.png" alt=""><h2>Quản lý đề thi</h2><p>Lưu câu hỏi theo môn, bốc đề theo dạng và điểm, xuất Word bốn mã đề kèm đáp án.</p><p class="act"><a class="btn" href="de-thi.html">Xem tính năng</a><a href="blog/index.html#de-thi">Đọc hướng dẫn</a></p><p class="os">Windows, macOS</p><div class="win"><img src="anh/de-da-boc.webp" alt="Màn hình Quản lý đề thi"></div></div>
+</section>
+<section class="band"><div><h2>Cả học kỳ trong hai ứng dụng</h2>
+<ol class="term">
+<li><b>Đầu kỳ</b><a href="blog/tao-lop-dau-tien.html">Tạo lớp từ file DiemDanh</a><a href="blog/chia-nhom.html">Chia nhóm</a><a href="blog/quy-dinh-chuyen-can.html">Đặt quy định chuyên cần</a></li>
+<li><b>Mỗi buổi dạy</b><a href="blog/diem-danh.html">Điểm danh, cộng điểm</a><a href="blog/dung-tren-android.html">Dùng điện thoại trên lớp</a></li>
+<li class="d"><b>Trước kỳ thi</b><a href="blog/ngan-hang-cau-hoi.html">Bổ sung ngân hàng câu hỏi</a><a href="blog/tao-de.html">Bốc đề theo dạng</a><a href="blog/xuat-de-word.html">Xuất bốn mã đề</a></li>
+<li><b>Cuối kỳ</b><a href="blog/xuat-diem.html">Xuất điểm</a><a href="blog/so-dau-bai.html">In sổ đầu bài</a><a href="blog/phieu-ke-khoi-luong.html">Kê khối lượng</a></li>
+</ol></div></section>
+<section class="band soft"><div><div class="head"><h2>Bắt đầu từ các bài này</h2><a href="blog/index.html">Xem cả 18 bài</a></div>
+<div class="posts"><a class="post lop-hoc" href="blog/diem-danh.html" data-app="lop-hoc" data-tim="diem danh mot buoi va cong diem phat bieu chi bam vao nguoi vang muon hoac co phep nhung nguoi con lai tinh la co mat trong gio day quan ly lop hoc diem danh tim nguoi nhanh cong diem phat bieu xem ca ky va gui sinh vien them hoac sua buoi"><span class="thumb"><img src="anh/lop-diem-danh.webp" alt="" loading="lazy"></span><small>Quản lý lớp học · Trong giờ dạy</small><b>Điểm danh một buổi và cộng điểm phát biểu</b><span>Chỉ bấm vào người vắng, muộn hoặc có phép. Những người còn lại tính là có mặt.</span></a><a class="post lop-hoc" href="blog/xuat-diem.html" data-app="lop-hoc" data-tim="xuat diem de tai len he thong cua truong dien diem vao dung file cua he thong co kiem tra truoc khi xuat diem quan ly lop hoc xuat diem cac canh bao thuong gap vi sao cot bi khoa sau khi xuat"><span class="thumb"><img src="anh/lop-xuat-diem.webp" alt="" loading="lazy"></span><small>Quản lý lớp học · Điểm</small><b>Xuất điểm để tải lên hệ thống của trường</b><span>Điền điểm vào đúng file của hệ thống, có kiểm tra trước khi xuất.</span></a><a class="post de-thi" href="blog/tao-de.html" data-app="de-thi" data-tim="tao mot de thi tu dau den cuoi chon cau truc dien thong tin boc cau va doi cau chua ung soan de quan ly de thi chon cau truc de dien thong tin in tren de boc cau va xem lai khi co canh bao trung de"><span class="thumb"><img src="anh/de-tao-de.webp" alt="" loading="lazy"></span><small>Quản lý đề thi · Soạn đề</small><b>Tạo một đề thi từ đầu đến cuối</b><span>Chọn cấu trúc, điền thông tin, bốc câu và đổi câu chưa ưng.</span></a></div></div></section>
+<section class="band"><div class="two"><h2>Câu hỏi thường gặp</h2><div><details id="ai-duoc-dung-hai-ung-dung-nay"><summary>Ai được dùng hai ứng dụng này?</summary><p>Giảng viên Đại học Duy Tân. Các mẫu biểu, mã lớp và quy trình xuất file đều làm theo cách làm việc của trường. Vui lòng không chuyển bộ cài ra ngoài.</p></details><details id="du-lieu-sinh-vien-va-de-thi-nam-o-dau"><summary>Dữ liệu sinh viên và đề thi nằm ở đâu?</summary><p>Trên máy của bạn. Quản lý đề thi không kết nối Internet. Quản lý lớp học chỉ đưa lớp lên Google Drive của chính bạn khi bạn đăng nhập.</p></details><details id="ung-dung-co-tu-day-diem-hoac-de-len-mydtu-khong"><summary>Ứng dụng có tự đẩy điểm hoặc đề lên MyDTU không?</summary><p>Không. Ứng dụng tạo file đúng dạng, bạn tự tải file lên hệ thống.</p></details><details id="cap-nhat-ban-moi-co-mat-du-lieu-khong"><summary>Cập nhật bản mới có mất dữ liệu không?</summary><p>Không, khi bạn cài đè lên bản cũ. Bạn vẫn nên sao lưu trước. Nếu đổi giữa bản cài trực tiếp và bản Microsoft Store thì cần chuyển dữ liệu bằng file sao lưu.</p></details><details id="co-ban-quan-ly-de-thi-cho-android-khong"><summary>Có bản Quản lý đề thi cho Android không?</summary><p>Chưa có. Hiện ứng dụng này chạy trên Windows và macOS.</p></details></div></div></section>
+</main>
+<footer class="band foot"><div><p><b>Dành cho giảng viên Đại học Duy Tân.</b> Truongpham phát triển. Đây không phải trang thông tin chính thức của trường.</p>
+<p><a href="tai-ve.html">Tải về</a><a href="blog/index.html">Blog hướng dẫn</a><a href="https://truongphamtp.github.io/quan-ly-lop-hoc-web/privacy.html">Riêng tư: Quản lý lớp học</a><a href="https://claude.ai/artifact/Uirhra1aVYaowL4zG2NHRc">Riêng tư: Quản lý đề thi</a><a href="https://github.com/truongphamtp/quan-ly-lop-hoc-web/issues">Góp ý, báo lỗi</a></p></div></footer>
+<dialog id="hop" aria-label="Tìm tính năng"><form method="dialog"><input id="hoi" type="search" placeholder="Bạn muốn làm gì?" aria-label="Tìm tính năng" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="kq"><button>Đóng</button></form><p id="bao" role="status"></p><div id="kq" role="listbox" aria-label="Kết quả"></div></dialog>
+<script src="tim-kiem.js" data-goc=""></script>
+<script src="trang.js"></script>
 </body>
 </html>

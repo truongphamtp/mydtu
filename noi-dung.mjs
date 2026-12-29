@@ -1,0 +1,253 @@
+// Toàn bộ nội dung trang web. Sửa ở đây rồi chạy: node tao-trang.mjs
+
+/** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". */
+export const TAI = {
+  'lop-hoc': { windows: '', macos: '', android: '' },
+  'de-thi': { windows: '', macos: '', android: null }, // null = chưa có bản này
+};
+export const LIEN_HE = 'https://github.com/truongphamtp/quan-ly-lop-hoc-web/issues';
+export const NGAY = '29/12/2026';
+
+export const APP = {
+  'lop-hoc': {
+    ten: 'Quản lý lớp học', ban: '1.1.0', icon: 'icon-lop-hoc.svg',
+    he: { windows: 'Windows 10, 11', macos: 'macOS 11 trở lên', android: 'Điện thoại và máy tính bảng' },
+    tom: 'Điểm danh, tính điểm, chia nhóm, rồi xuất điểm, sổ đầu bài và phiếu kê khối lượng theo mẫu của trường.',
+    rieng: 'https://truongphamtp.github.io/quan-ly-lop-hoc-web/privacy.html',
+  },
+  'de-thi': {
+    ten: 'Quản lý đề thi', ban: '1.4.0', icon: 'icon-de-thi.png',
+    he: { windows: 'Windows', macos: 'macOS 11 trở lên, chip Intel và Apple', android: 'Chưa có bản Android' },
+    tom: 'Lưu câu hỏi theo môn, bốc đề theo dạng và điểm, xuất Word bốn mã đề kèm đáp án.',
+    rieng: 'https://claude.ai/artifact/Uirhra1aVYaowL4zG2NHRc',
+  },
+};
+
+// Trang của từng ứng dụng: [tiêu đề, mô tả, ảnh, chú thích ảnh, bài hướng dẫn]
+export const TINH_NANG = {
+  'lop-hoc': [
+    ['Điểm danh chỉ cần bấm người vắng', 'Mọi người mặc định có mặt. Bấm Muộn, Vắng hoặc Có phép cho vài người còn lại, cộng điểm phát biểu ngay trên cùng dòng.', 'lop-diem-danh', 'Màn hình điểm danh một buổi học', 'diem-danh'],
+    ['Bảng điểm tự tính theo quy định của bạn', 'Mỗi lớp có cột điểm, trọng số và cách trừ chuyên cần riêng. Gõ điểm trực tiếp hoặc dán cả cột từ Excel, bấm vào tên để xem cách tính.', 'lop-bang-diem', 'Bảng điểm với điểm cộng và cột chấm theo nhóm', 'bang-diem'],
+    ['Chia nhóm một lần, dùng cả kỳ', 'Chia ngẫu nhiên, dán danh sách từ Excel hoặc chọn tay. Chấm một điểm cho cả nhóm, rồi chỉnh phần trăm hưởng của từng người.', 'lop-nhom', 'Các nhóm với đề tài và nhóm trưởng', 'chia-nhom'],
+    ['Xuất điểm vào đúng file của hệ thống', 'Kéo file CLASS_….xls tải từ hệ thống vào. Ứng dụng nhận ra cột điểm, đối chiếu từng mã sinh viên, cảnh báo chỗ thiếu rồi mới xuất .xlsx.', 'lop-xuat-diem', 'Xem trước điểm trước khi xuất', 'xuat-diem'],
+    ['Sổ đầu bài điền sẵn từ dữ liệu điểm danh', 'Ngày, thứ, giờ, số sinh viên có mặt lấy từ các buổi đã điểm danh. Bạn chỉ thêm phòng và nội dung bài giảng.', 'lop-so-dau-bai', 'Bảng nhập liệu cho sổ đầu bài', 'so-dau-bai'],
+    ['Phiếu kê khối lượng KL 05 và KL 06', 'Mỗi học kỳ một phiếu, mỗi lớp một dòng, mỗi phiếu in vừa một trang A4.', 'lop-phieu-ke', 'Phiếu kê khối lượng của học kỳ', 'phieu-ke-khoi-luong'],
+  ],
+  'de-thi': [
+    ['Ngân hàng câu hỏi riêng cho từng môn', 'Ba loại câu: trắc nghiệm bốn phương án, câu hỏi ngắn và tự luận. Câu hỏi chứa được hình, bảng và công thức toán.', 'de-cau-hoi', 'Danh sách câu hỏi của một môn', 'ngan-hang-cau-hoi'],
+    ['Phân dạng để đề nào cũng cân đối', 'Đặt mã dạng như TN01, NG01, TL01. Bạn luôn thấy mỗi dạng có bao nhiêu câu và còn bao nhiêu câu chưa ra đề.', 'de-dang', 'Các dạng câu hỏi theo từng loại', 'dang-cau-hoi'],
+    ['Chọn số câu và điểm, ứng dụng bốc đề', 'Nhập số câu của từng dạng và điểm cả phần, điểm mỗi câu được chia sẵn. Thông tin in trên đề nhập ngay bên cạnh.', 'de-tao-de', 'Màn hình tạo đề', 'tao-de'],
+    ['Xem và đổi từng câu trước khi xuất', 'Đề đã bốc hiện đủ câu hỏi và đáp án. Bấm Đổi câu để thay một câu chưa ưng. Ứng dụng cảnh báo khi đề trùng quá 30% với một trong các đề gần nhất của môn.', 'de-da-boc', 'Đề đã bốc, đáp án đúng tô xanh', 'xuat-de-word'],
+    ['Đổi mẫu Word theo đơn vị của bạn', 'Lưu mẫu đang dùng ra máy, sửa bằng Word rồi thay vào ứng dụng. Logo cũng thay được.', 'de-mau-word', 'Ba mẫu Word của ứng dụng', 'mau-word-va-logo'],
+  ],
+};
+
+const anh = (f, chu) => `<figure><a href="../anh/${f}.webp"><img src="../anh/${f}.webp" alt="${chu}" loading="lazy"></a><figcaption>${chu}</figcaption></figure>`;
+const dt = (...ds) => `<div class="phones">${ds.map(([f, chu]) => anh(f, chu)).join('')}</div>`;
+const buoc = (...b) => `<ol class="steps">${b.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+const luu = (t) => `<aside class="tip"><b>Lưu ý</b> ${t}</aside>`;
+const bang = (h, ...r) => `<div class="scroll"><table><thead><tr>${h.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map((x) => `<tr>${x.map((y) => `<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+// Bài blog. phan: các mục [tiêu đề, nội dung HTML]. tiep: bài nên đọc tiếp.
+export const BAI = [
+  {
+    ma: 'tao-lop-dau-tien', app: 'lop-hoc', nhom: 'Bắt đầu', ten: 'Tạo lớp đầu tiên từ file danh sách của trường',
+    tom: 'Kéo một file vào là có đủ sinh viên và lịch học, không phải gõ lại.', anh: 'lop-tao-lop', tiep: ['diem-danh', 'quy-dinh-chuyen-can'],
+    phan: [
+      ['Cần chuẩn bị', '<p>File danh sách lớp tải từ hệ thống của trường, tên dạng <code>DiemDanh_….xls</code>. File này có sẵn mã sinh viên, họ tên, ngày sinh và các buổi học.</p>'],
+      ['Tạo lớp', buoc('Bấm <b>Tạo lớp mới</b> ở cuối cột bên trái.', 'Kéo file <code>DiemDanh_….xls</code> vào khung, hoặc bấm vào khung để chọn file. Ứng dụng báo số sinh viên và số buổi học đọc được.', 'Xem lại <b>Tên lớp</b>, <b>Mã lớp</b> và <b>Học kỳ</b>. Mã lớp được lấy từ tên file.', 'Chọn <b>Loại hình</b> (LEC, LAB, PRJ…). Mục này dùng cho phiếu kê khối lượng cuối kỳ.', 'Thêm các cột điểm và trọng số, rồi bấm <b>Tạo lớp</b>.') + anh('lop-tao-lop', 'Hộp thoại Tạo lớp mới')],
+      ['Đặt tên cột điểm cho đúng', '<p>Đặt tên cột giống tên trên hệ thống, ví dụ “Chuyên cần”. Đến lúc xuất điểm, ứng dụng dựa vào tên này để tự ghép file với cột.</p>' + luu('Lớp thứ hai trở đi, chọn <b>Chép từ lớp…</b> ở mục Cột điểm và quy định để khỏi nhập lại.')],
+      ['Chưa có file danh sách', '<p>Bạn vẫn tạo được lớp trống. Khi có file, vào tab <b>Sinh viên</b> và bấm <b>Cập nhật từ file…</b></p>'],
+    ],
+  },
+  {
+    ma: 'diem-danh', app: 'lop-hoc', nhom: 'Trong giờ dạy', ten: 'Điểm danh một buổi và cộng điểm phát biểu',
+    tom: 'Chỉ bấm vào người vắng, muộn hoặc có phép. Những người còn lại tính là có mặt.', anh: 'lop-diem-danh', tiep: ['quy-dinh-chuyen-can', 'dung-tren-android', 'so-dau-bai'],
+    phan: [
+      ['Điểm danh', buoc('Mở lớp, chọn tab <b>Điểm danh</b>, rồi chọn buổi học ở danh sách bên trái.', 'Bấm <b>Muộn</b>, <b>Vắng</b> hoặc <b>Có phép</b> cho từng người cần ghi.', 'Bấm <b>Xác nhận đã điểm danh</b>, kể cả khi cả lớp có mặt.') + anh('lop-diem-danh', 'Dòng tóm tắt phía trên cho biết số người có mặt, muộn, vắng và có phép')
+        + luu('Buổi chưa xác nhận vẫn được tính như cả lớp có mặt. Khi xuất điểm chuyên cần, ứng dụng nhắc còn bao nhiêu buổi như vậy.')],
+      ['Tìm người nhanh', '<p>Gõ tên không dấu cũng tìm được. Bạn có thể lọc theo nhóm, xếp theo nhóm, hoặc bật <b>Chỉ người vắng, muộn</b> để soát lại.</p>'],
+      ['Cộng điểm phát biểu', '<p>Đặt số điểm ở ô <b>Mỗi lần bấm + cộng</b> và ghi lý do bên cạnh. Sau đó bấm <b>+</b> ở dòng của sinh viên. Khi đang lọc một nhóm, dùng <b>Cộng cả nhóm</b>. Người vắng và có phép không được cộng.</p>'],
+      ['Xem cả kỳ và gửi sinh viên', '<p>Mục <b>Bảng tổng hợp</b> hiện mọi buổi trên một bảng: V là vắng, M là muộn, P là có phép. Bấm <b>Xuất Excel…</b> để lấy bảng này gửi lớp.</p>' + anh('lop-tong-hop', 'Bảng tổng hợp chuyên cần cả kỳ')],
+      ['Thêm hoặc sửa buổi', '<p>Buổi dạy bù thêm bằng <b>Thêm buổi học…</b> ở cuối danh sách. Buổi đổi ngày, giờ thì mở buổi đó và bấm <b>Sửa buổi</b>. Bấm nhầm thì có nút <b>Hoàn tác</b> ở góc trên bên phải.</p>'],
+    ],
+  },
+  {
+    ma: 'quy-dinh-chuyen-can', app: 'lop-hoc', nhom: 'Điểm', ten: 'Đặt quy định chuyên cần và điểm cộng',
+    tom: 'Mức trừ, số lần nghỉ được miễn, muộn quy đổi và thứ tự cột nhận điểm cộng.', anh: 'lop-quy-dinh', tiep: ['bang-diem', 'xuat-diem'],
+    phan: [
+      ['Các mức có thể đặt', '<p>Vào tab <b>Quy định &amp; cài đặt</b>, phần <b>Chuyên cần</b>. Mỗi lớp có quy định riêng.</p>' + bang(['Mục', 'Ý nghĩa'], ['Điểm ban đầu', 'Điểm khi không vắng buổi nào'], ['Trừ mỗi buổi vắng', 'Số điểm trừ cho một buổi vắng'], ['Trừ mỗi buổi có phép', 'Đặt 0 nếu có phép không bị trừ'], ['Số lần nghỉ được miễn', 'Những lần nghỉ đầu tiên không bị trừ'], ['Số lần muộn bằng 1 vắng', 'Đặt 0 nếu đi muộn không bị trừ'], ['Lần muộn còn lẻ', 'Bỏ qua, hoặc trừ theo tỷ lệ'], ['Cảnh báo từ số buổi vắng', 'Đánh dấu sinh viên vắng nhiều']) + anh('lop-quy-dinh', 'Phần cột điểm và chuyên cần')],
+      ['Ví dụ cách tính', '<p>Điểm ban đầu 10, trừ 1 mỗi buổi vắng, miễn 1 lần nghỉ, 2 lần muộn bằng 1 vắng. Một sinh viên vắng 2 buổi và muộn 2 lần:</p>' + bang(['Bước', 'Kết quả'], ['Vắng 2 buổi, miễn 1', 'Tính 1 buổi vắng'], ['Muộn 2 lần', 'Thêm 1 buổi vắng'], ['10 trừ 2', '<b>8 điểm</b>'])],
+      ['Điểm cộng đi vào đâu', '<p>Ở phần <b>Điểm cộng</b>, chọn các cột nhận điểm cộng theo thứ tự và mức quy đổi. Điểm được cộng vào cột đầu tiên đến khi đạt tối đa, phần dư chuyển sang cột tiếp theo. Cột đã xuất không nhận thêm.</p>' + luu('Nếu chưa chọn cột nào, điểm cộng vẫn được ghi lại nhưng chưa tính vào điểm.')],
+      ['Dùng lại cho lớp khác', '<p>Bấm <b>Lấy từ lớp khác…</b> để chép cột điểm, quy định chuyên cần và điểm cộng từ một lớp đã đặt sẵn. Cột đã có điểm được giữ nguyên cách tính.</p>'],
+    ],
+  },
+  {
+    ma: 'bang-diem', app: 'lop-hoc', nhom: 'Điểm', ten: 'Nhập điểm nhanh và hiểu cách điểm được tính',
+    tom: 'Gõ, dán từ Excel, gộp nhiều bài thành một cột và xem chi tiết từng sinh viên.', anh: 'lop-bang-diem', tiep: ['chia-nhom', 'xuat-diem'],
+    phan: [
+      ['Ba kiểu cột điểm', bang(['Kiểu', 'Dùng khi'], ['Nhập điểm trực tiếp', 'Có một điểm cho mỗi người, như giữa kỳ'], ['Tính từ chuyên cần', 'Lấy từ dữ liệu điểm danh, không nhập tay'], ['Trung bình nhiều bài', 'Nhiều bài tập nhỏ, mỗi bài một hệ số']) + '<p>Với cột trung bình, bạn chọn bài chưa có điểm được tính là 0 hay bỏ qua.</p>'],
+      ['Nhập điểm', buoc('Mở tab <b>Bảng điểm</b>, bấm vào ô đầu tiên.', 'Gõ điểm rồi nhấn <b>Enter</b> để xuống dòng. Dùng dấu phẩy hay dấu chấm đều được.', 'Có sẵn điểm trong Excel thì chép cả cột và dán vào ô đầu tiên.') + anh('lop-bang-diem', 'Cột điểm chính in đậm, cột phụ in nhạt') + luu('Khi dán từ Excel, hãy kiểm tra thứ tự sinh viên hai bên giống nhau.')],
+      ['Đọc một ô điểm', '<p>Ô ghi <b>9 +0,5 = 9,5</b> nghĩa là điểm nhập 9, được cộng 0,5 từ điểm phát biểu. Bấm vào tên sinh viên để xem đủ các bước tính.</p>'],
+      ['Lưu bảng điểm tổng', '<p>Bấm <b>Lưu bảng điểm tổng…</b> để có file Excel gồm mọi cột. Đây là bản để lưu hoặc xem lại. File tải lên hệ thống thì tạo ở tab <b>Xuất điểm</b>.</p>'],
+    ],
+  },
+  {
+    ma: 'chia-nhom', app: 'lop-hoc', nhom: 'Điểm', ten: 'Chia nhóm và chấm điểm theo nhóm',
+    tom: 'Chấm một lần cho cả nhóm, vẫn phân biệt được mức đóng góp của từng người.', anh: 'lop-nhom', tiep: ['bang-diem', 'diem-danh'],
+    phan: [
+      ['Ba cách chia nhóm', '<ul><li><b>Chia ngẫu nhiên…</b> theo số nhóm hoặc số người mỗi nhóm. Có thể chỉ chia những người chưa có nhóm.</li><li><b>Dán từ Excel…</b> với ba cột: mã sinh viên, nhóm, đề tài.</li><li><b>Chọn tay:</b> đánh dấu sinh viên rồi bấm <b>Chuyển vào đây</b> ở nhóm muốn thêm.</li></ul>' + anh('lop-nhom', 'Ngôi sao đánh dấu nhóm trưởng')],
+      ['Chấm điểm cả nhóm', buoc('Ở tab <b>Nhóm</b>, bấm <b>Chấm điểm nhóm</b>. Bảng điểm mở ở chế độ <b>Theo nhóm</b>.', 'Đánh dấu cột nào chấm theo nhóm, ví dụ “Đồ án nhóm”.', 'Nhập một điểm cho mỗi nhóm.') + anh('lop-diem-nhom', 'Bảng điểm ở chế độ Theo nhóm')],
+      ['Điều chỉnh cho từng người', '<p>Chuyển về <b>Theo sinh viên</b>, sửa cột <b>% điểm nhóm</b>. Điểm cá nhân bằng phần trăm này nhân điểm nhóm, từ 0 đến 200% và không vượt điểm tối đa của cột.</p>' + bang(['Điểm nhóm', '% điểm nhóm', 'Điểm cá nhân'], ['8', '100', '8'], ['8', '75', '6'], ['8', '110', '8,8']) + '<p>Bạn cũng có thể nhập thẳng điểm riêng cho một người. Xoá ô đó thì người này lại theo điểm nhóm.</p>'],
+      ['Dùng nhóm khi điểm danh', '<p>Tab <b>Điểm danh</b> lọc được theo nhóm và cộng điểm cho cả nhóm sau khi thuyết trình.</p>'],
+    ],
+  },
+  {
+    ma: 'xuat-diem', app: 'lop-hoc', nhom: 'Điểm', ten: 'Xuất điểm để tải lên hệ thống của trường',
+    tom: 'Điền điểm vào đúng file của hệ thống, có kiểm tra trước khi xuất.', anh: 'lop-xuat-diem', tiep: ['bang-diem', 'cap-nhat-danh-sach'],
+    phan: [
+      ['Xuất điểm', buoc('Tải file nhập điểm từ hệ thống, tên dạng <code>CLASS_….xls</code>. Mỗi cột điểm một file.', 'Mở tab <b>Xuất điểm</b> và kéo các file vào. Chọn được nhiều file cùng lúc.', 'Kiểm tra <b>Cột điểm</b> đã ghép đúng. Nếu ứng dụng chưa nhận ra, bạn chọn trong danh sách.', 'Bấm <b>Xem trước điểm</b>, đọc các cảnh báo, rồi bấm <b>Xuất file .xlsx…</b>', 'Tải file .xlsx vừa lưu lên hệ thống.') + anh('lop-xuat-diem', 'Ứng dụng nhắc còn buổi chưa điểm danh')],
+      ['Các cảnh báo thường gặp', bang(['Cảnh báo', 'Cách xử lý'], ['Không có trong lớp', 'Cập nhật danh sách sinh viên từ file mới'], ['Đã huỷ lớp', 'Kiểm tra lại với danh sách của trường'], ['Chưa có điểm', 'Bổ sung điểm trong bảng điểm'], ['Vượt mức tối đa', 'Sửa điểm, file này chưa xuất được'])],
+      ['Vì sao cột bị khoá sau khi xuất', '<p>Cột đã xuất được chốt điểm để số trong ứng dụng luôn khớp với số đã nộp. Cần sửa thì bấm <b>Đã xuất, mở khoá</b> ở đầu cột, sửa rồi xuất lại.</p>' + luu('Chỉ chọn <b>Ghi điểm dạng chữ</b> khi hệ thống không nhận file điểm dạng số.')],
+    ],
+  },
+  {
+    ma: 'so-dau-bai', app: 'lop-hoc', nhom: 'Hồ sơ', ten: 'Làm sổ đầu bài từ dữ liệu điểm danh',
+    tom: 'Ngày, giờ và sĩ số có sẵn. Bạn thêm phòng, địa điểm và nội dung bài giảng.', anh: 'lop-so-dau-bai', tiep: ['phieu-ke-khoi-luong', 'diem-danh'],
+    phan: [
+      ['Tạo sổ', buoc('Mở tab <b>Sổ đầu bài</b>, kiểm tra họ tên giảng viên, tên môn, mã môn và lớp.', 'Nhập <b>Phòng</b>, <b>Địa điểm</b> và <b>Nội dung bài giảng</b> cho từng buổi.', 'Xem cột <b>Thứ tự giờ</b>. Ứng dụng suy từ giờ học, bấm vào số để sửa.', 'Bấm <b>Tạo sổ đầu bài…</b> và chọn nơi lưu.') + anh('lop-so-dau-bai', 'Cột Có mặt lấy từ dữ liệu điểm danh')],
+      ['Làm nhanh hơn', '<ul><li>Nhập phòng và nội dung ngay lúc điểm danh, cuối kỳ khỏi nhớ lại.</li><li>Nhập địa điểm cho một buổi rồi bấm <b>Điền địa điểm cho buổi cùng thứ</b>.</li><li>Đánh dấu <b>Chỉ các buổi đã điểm danh</b> nếu nộp giữa kỳ.</li></ul>' + luu('Buổi chưa nhập nội dung sẽ giữ dòng chấm để bạn viết tay. Nội dung quá dài được nhắc để không tràn ô.')],
+      ['Khi trường đổi mẫu', '<p>Cuối trang có chỗ tải mẫu .xlsx mới. Ứng dụng chỉ điền vào các ô trống và không sửa phần khác. Bấm <b>Dùng lại mẫu có sẵn</b> để quay về mẫu ban đầu.</p>'],
+    ],
+  },
+  {
+    ma: 'phieu-ke-khoi-luong', app: 'lop-hoc', nhom: 'Hồ sơ', ten: 'Kê khối lượng cuối kỳ theo mẫu KL 05 và KL 06',
+    tom: 'Các lớp trong kỳ tự vào phiếu, mỗi lớp một dòng, mỗi phiếu một trang A4.', anh: 'lop-phieu-ke', tiep: ['so-dau-bai', 'cap-nhat-danh-sach'],
+    phan: [
+      ['Lập phiếu', buoc('Ở cột bên trái, bấm <b>Phiếu kê khối lượng</b> dưới tên học kỳ.', 'Điền thông tin giảng viên. Lần sau thông tin này có sẵn. Đã có phiếu cũ thì bấm <b>Lấy từ phiếu cũ…</b>', 'Kiểm tra <b>Loại hình</b>, sĩ số và giờ của từng lớp. Bỏ dấu ở cột <b>Kê</b> nếu không kê lớp đó.', 'Nhập ngày thi và số lượng bài ở phần chấm bài.', 'Xem hết các nhắc nhở, rồi bấm <b>Xuất phiếu kê…</b>') + anh('lop-phieu-ke', 'Khung vàng liệt kê những chỗ còn thiếu')],
+      ['Giờ quy định và giờ thực tế', '<p>Giờ quy định lấy mức 15, 30 hoặc 45 gần nhất với số giờ trong lịch. Giờ thực tế ban đầu bằng giờ quy định. Lớp nào khác thì sửa ngay trong bảng.</p>'],
+      ['In phiếu', '<p>Mỗi phiếu nằm gọn một trang A4, số dòng trống tự cân đối.</p>' + luu('Trước khi in, mở file bằng Excel và xem trước trang in để chắc mỗi phiếu đúng một trang.')],
+    ],
+  },
+  {
+    ma: 'dung-chung-google-drive', app: 'lop-hoc', nhom: 'Nhiều máy, nhiều người', ten: 'Dùng nhiều máy và dạy chung qua Google Drive',
+    tom: 'Điểm danh trên điện thoại, làm điểm trên máy tính, mời người dạy cùng.', anh: 'and-lop', tiep: ['dung-tren-android', 'cap-nhat-danh-sach'],
+    phan: [
+      ['Có bắt buộc đăng nhập không', '<p>Không. Không đăng nhập thì dữ liệu chỉ nằm trên máy và mọi tính năng khác vẫn dùng được. Đăng nhập khi bạn cần dùng nhiều máy hoặc dạy chung.</p>'],
+      ['Bật đồng bộ', buoc('Bấm mục Google Drive ở góc trái dưới, rồi <b>Đăng nhập bằng Google</b>.', 'Đồng ý trong trang Google vừa mở. Các lớp được lưu vào Drive của chính bạn.', 'Cài ứng dụng trên máy thứ hai và đăng nhập cùng tài khoản.') + '<p>Mất mạng vẫn điểm danh được. Có mạng lại, ứng dụng tự đồng bộ.</p>'],
+      ['Mời người dạy cùng', buoc('Mở lớp, vào <b>Quy định &amp; cài đặt</b>, phần <b>Dạy chung</b>.', 'Nhập địa chỉ Gmail của người đó và bấm <b>Gửi lời mời</b>.', 'Người được mời đăng nhập, mở mục Google Drive và bấm <b>Chọn lớp trên Google Drive…</b> Mỗi lớp chỉ cần làm một lần.') + '<p>Hai người sửa cùng lúc vẫn gộp được. Nếu cùng sửa một ô thành hai giá trị khác nhau, ứng dụng hiện cả hai để bạn chọn. Mỗi người xuất sổ đầu bài mang tên mình.</p>'],
+      ['Ứng dụng thấy gì trong Drive', '<p>Chỉ các file do ứng dụng tạo hoặc do bạn chọn mở. Phần còn lại trong Drive không đọc được.</p>'],
+    ],
+  },
+  {
+    ma: 'dung-tren-android', app: 'lop-hoc', nhom: 'Nhiều máy, nhiều người', ten: 'Điểm danh bằng điện thoại Android',
+    tom: 'Cùng tính năng với bản máy tính, bố cục riêng cho màn hình nhỏ.', anh: 'and-diem-danh', tiep: ['dung-chung-google-drive', 'diem-danh'],
+    phan: [
+      ['Khác gì bản máy tính', '<p>Điện thoại hiện danh sách lớp trước. Chạm vào lớp để mở, chạm <b>‹ Lớp</b> hoặc phím Back để quay lại. Khi điểm danh, mỗi sinh viên là một khối với các nút lớn.</p>' + dt(['and-lop', 'Danh sách lớp'], ['and-diem-danh', 'Điểm danh'], ['and-bang-diem', 'Bảng điểm'])],
+      ['Lấy lớp từ máy tính sang', '<ul><li><b>Qua Google Drive:</b> đăng nhập cùng tài khoản trên hai máy. Cách này giữ hai bên luôn khớp nhau.</li><li><b>Qua file sao lưu:</b> lưu file <code>.qll</code> trên máy tính, chép sang điện thoại, rồi bấm <b>Mở bản sao lưu…</b> Hai máy sau đó là hai bản riêng.</li></ul>'],
+      ['Mẹo khi dùng trên lớp', '<ul><li>Vuốt ngang hàng tab để tới Xuất điểm, Sổ đầu bài và Quy định.</li><li>Bấm <b>Tuỳ chọn</b> để hiện bộ lọc, điểm cộng, phòng và nội dung bài giảng.</li><li>Nhập điểm nhiều cột thì nên làm trên máy tính hoặc máy tính bảng.</li></ul>'],
+    ],
+  },
+  {
+    ma: 'cap-nhat-danh-sach', app: 'lop-hoc', nhom: 'Giữ dữ liệu', ten: 'Cập nhật danh sách, sao lưu và sang học kỳ mới',
+    tom: 'Xử lý sinh viên vào muộn, huỷ lớp, và cất dữ liệu cũ đúng cách.', anh: 'lop-sinh-vien', tiep: ['tao-lop-dau-tien', 'dung-chung-google-drive'],
+    phan: [
+      ['Có người vào lớp hoặc huỷ lớp', buoc('Tải lại file danh sách mới nhất từ hệ thống.', 'Mở tab <b>Sinh viên</b>, bấm <b>Cập nhật từ file…</b>', 'Xem phần so sánh: ai mới, ai không còn, ai đổi thông tin, lịch học có buổi nào mới.', 'Xác nhận. Điểm danh và điểm đã nhập được giữ nguyên.') + anh('lop-sinh-vien', 'Tab Sinh viên') + '<p>Người vào muộn không bị tính chuyên cần cho các buổi trước ngày vào lớp. Người huỷ lớp vẫn khôi phục được.</p>'],
+      ['Sao lưu', '<p>Ứng dụng tự giữ một bản cho mỗi ngày có thay đổi, tối đa 30 ngày, ngay trên máy. Để phòng hỏng máy, vào <b>Quy định &amp; cài đặt</b>, bấm <b>Lưu bản sao (.qll)…</b> và cất ở nơi khác.</p>' + anh('lop-sao-luu', 'Phần Sao lưu trong Quy định & cài đặt')],
+      ['Hết học kỳ', '<p>Bấm <b>Lưu trữ</b> cạnh tên học kỳ ở cột bên trái. Các lớp chuyển xuống <b>Học kỳ đã lưu trữ</b>, dữ liệu vẫn mở xem được và khôi phục được bất cứ lúc nào.</p>'],
+    ],
+  },
+  {
+    ma: 'ngan-hang-cau-hoi', app: 'de-thi', nhom: 'Bắt đầu', ten: 'Lập môn học và ngân hàng câu hỏi đầu tiên',
+    tom: 'Mỗi môn một ngân hàng riêng, với trắc nghiệm, câu hỏi ngắn và tự luận.', anh: 'de-cau-hoi', tiep: ['dang-cau-hoi', 'nhap-tu-excel-word'],
+    phan: [
+      ['Thêm môn học', '<p>Bấm <b>Thêm môn</b> trên thanh đầu trang và nhập mã, tên môn. Ô chọn bên cạnh dùng để chuyển giữa các môn. Câu hỏi của môn nào chỉ hiện ở môn đó.</p>'],
+      ['Thêm câu hỏi', buoc('Tạo ít nhất một dạng cho loại câu bạn cần, ở tab <b>Dạng câu hỏi</b>.', 'Sang tab <b>Câu hỏi</b>, bấm <b>Thêm câu hỏi</b>.', 'Chọn loại câu và dạng, nhập nội dung cùng đáp án rồi lưu.') + anh('de-cau-hoi', 'Đáp án đúng tô xanh, cột phải ghi số lần đã ra đề')],
+      ['Ba loại câu', bang(['Loại', 'Đặc điểm'], ['Trắc nghiệm', 'Bốn phương án A, B, C, D'], ['Câu hỏi ngắn', 'Sinh viên trả lời trong khung vài dòng'], ['Tự luận', 'Có thể chia dạng hoặc để trống'])],
+      ['Tìm và soát lại', '<p>Lọc theo loại câu hoặc gõ vào ô tìm kiếm. Cột <b>Đã ra đề</b> cho biết câu nào đã dùng nhiều.</p>'],
+    ],
+  },
+  {
+    ma: 'nhap-tu-excel-word', app: 'de-thi', nhom: 'Bắt đầu', ten: 'Nhập hàng loạt câu hỏi từ Excel hoặc Word',
+    tom: 'Đưa bộ câu hỏi có sẵn vào ứng dụng, không gõ lại từng câu.', anh: 'de-cau-hoi', tiep: ['ngan-hang-cau-hoi', 'dang-cau-hoi'],
+    phan: [
+      ['Dùng file Excel mẫu', buoc('Ở tab <b>Câu hỏi</b>, bấm <b>Tải file Excel mẫu</b>.', 'Điền câu hỏi vào đúng cột. Cột mã dạng của câu tự luận để trống được.', 'Bấm <b>Nhập từ file</b> và chọn file vừa điền.', 'Xem lại danh sách ứng dụng đọc được rồi xác nhận nhập.')],
+      ['Nhập từ Word', '<p>Bấm <b>Nhập từ file</b> và chọn file Word có câu hỏi. Sau khi đọc, bạn gán dạng cho các câu chưa có dạng rồi mới lưu.</p>' + luu('Thử trước với một file vài câu. Khi ứng dụng đọc đúng cách trình bày của bạn, hãy nhập cả file.')],
+      ['Chọn cách nào', bang(['Nên dùng', 'Khi'], ['Excel', 'Nhiều câu trắc nghiệm, cần gán dạng ngay'], ['Word', 'Đã có sẵn đề cũ, có hình hoặc công thức'], ['Nhập trực tiếp', 'Thêm vài câu lẻ'])],
+    ],
+  },
+  {
+    ma: 'dang-cau-hoi', app: 'de-thi', nhom: 'Soạn đề', ten: 'Phân dạng câu hỏi để đề luôn cân đối',
+    tom: 'Dùng mã dạng để kiểm soát mỗi đề có bao nhiêu câu ở từng phần kiến thức.', anh: 'de-dang', tiep: ['tao-de', 'nhap-tu-excel-word'],
+    phan: [
+      ['Dạng là gì', '<p>Dạng là một nhóm câu hỏi cùng loại, có mã do bạn đặt. Khi tạo đề, bạn chọn mỗi dạng bao nhiêu câu thay vì để bốc ngẫu nhiên cả ngân hàng.</p>'],
+      ['Tạo dạng', buoc('Mở tab <b>Dạng câu hỏi</b>.', 'Bấm <b>Thêm dạng</b> ở phần Trắc nghiệm, Câu hỏi ngắn hoặc Tự luận.', 'Nhập mã và tên, ví dụ TN01 “Khái niệm cơ bản”.') + anh('de-dang', 'Mỗi dạng ghi rõ số câu và số câu chưa ra đề')],
+      ['Gợi ý cách chia', '<ul><li>Theo chương: TN01 là chương 1, TN02 là chương 2.</li><li>Theo mức độ: nhận biết, vận dụng, phân tích.</li><li>Theo kiểu bài: TL01 bài tập tính toán, TL02 phân tích tình huống.</li></ul>' + luu('Theo dõi cột <b>Chưa ra đề</b>. Khi số này thấp hơn số câu cần cho một đề, hãy bổ sung câu mới cho dạng đó.')],
+    ],
+  },
+  {
+    ma: 'tao-de', app: 'de-thi', nhom: 'Soạn đề', ten: 'Tạo một đề thi từ đầu đến cuối',
+    tom: 'Chọn cấu trúc, điền thông tin, bốc câu và đổi câu chưa ưng.', anh: 'de-tao-de', tiep: ['xuat-de-word', 'dang-cau-hoi'],
+    phan: [
+      ['Chọn cấu trúc đề', '<p>Ở tab <b>Tạo đề</b>, nhập số câu cho từng dạng và điểm cho cả phần. Ứng dụng tự chia điểm mỗi câu. Dòng trên cùng cho biết tổng số câu và tổng điểm.</p>' + bang(['Phần', 'Số câu', 'Điểm cả phần', 'Mỗi câu'], ['Trắc nghiệm', '10', '3', '0,3'], ['Câu hỏi ngắn', '5', '3', '0,6'], ['Tự luận', '1', '4', '4']) + anh('de-tao-de', 'Cấu trúc đề bên trái, thông tin in trên đề bên phải')],
+      ['Điền thông tin in trên đề', '<p>Gồm trường, khoa, bộ môn, tên môn, khối lớp, học kỳ, thời gian làm bài, có dùng tài liệu hay không, trưởng bộ môn và giảng viên ra đề. <b>Lần ra đề trong kỳ</b> ghép với A, B, C, D thành mã đề, ví dụ 1A.</p>'],
+      ['Bốc câu và xem lại', buoc('Bấm <b>Bốc câu hỏi</b>.', 'Đọc lại đề ở phần <b>Đề đã bốc</b>.', 'Câu nào chưa ưng thì bấm <b>Đổi câu</b> bên cạnh câu đó.') + anh('de-da-boc', 'Mỗi câu ghi mã dạng và số lần đã ra đề')],
+      ['Khi có cảnh báo trùng đề', '<p>Ứng dụng so đề mới với từng đề trong 3 đề gần nhất của môn. Nếu trùng quá 30%, bạn sẽ thấy cảnh báo. Đổi bớt câu đã dùng, hoặc thêm câu mới vào ngân hàng.</p>'],
+    ],
+  },
+  {
+    ma: 'xuat-de-word', app: 'de-thi', nhom: 'Xuất đề', ten: 'Xuất đề: bản MyDTU, bốn mã đề và đáp án',
+    tom: 'Mỗi lần xuất có đủ file cho khâu duyệt đề, in đề và chấm bài.', anh: 'de-da-boc', tiep: ['mau-word-va-logo', 'tao-de'],
+    phan: [
+      ['Các file nhận được', '<p>Bấm <b>Xuất đề</b> ở phần Đề đã bốc. Trên Windows, đề được lưu mặc định trong thư mục “De thi” của Documents.</p>' + bang(['File', 'Dùng để'], ['Bản tải lên MyDTU', 'Đưa lên hệ thống duyệt đề'], ['Bốn mã đề A, B, C, D', 'In phát cho sinh viên'], ['Đáp án', 'In nộp khảo thí để chấm bài'])],
+      ['Bốn mã đề khác nhau ở đâu', '<p>Chỉ phần trắc nghiệm được tráo. Câu hỏi ngắn và tự luận giống nhau ở cả bốn mã. Phương án như “A,B,C đều đúng” luôn nằm cuối để không sai nghĩa khi tráo.</p>'],
+      ['Phiếu làm bài', '<p>Số ô trả lời trắc nghiệm và số khung câu hỏi ngắn đúng bằng số câu của đề. Phiếu nằm trong 3 trang đầu, đề bắt đầu từ trang 4.</p>'],
+      ['Trước khi in', '<ul><li>Mở từng file bằng Word, xem ngắt trang và công thức.</li><li>So đáp án của ít nhất một mã đề với bản in.</li><li>File có ghi tên giảng viên và tên môn trong thuộc tính, người nhận file xem được.</li></ul>'],
+      ['Xem lại đề cũ', '<p>Tab <b>Đề đã xuất</b> lưu lịch sử các đề. Ứng dụng dùng lịch sử này để tính mức trùng, nên đừng xoá các đề gần đây nếu không cần.</p>'],
+    ],
+  },
+  {
+    ma: 'mau-word-va-logo', app: 'de-thi', nhom: 'Xuất đề', ten: 'Thay logo và mẫu Word theo đơn vị của bạn',
+    tom: 'Sửa mẫu bằng chính Word, thêm được cả ô thông tin mới.', anh: 'de-mau-word', tiep: ['xuat-de-word', 'chuyen-may-de-thi'],
+    phan: [
+      ['Thay logo', '<p>Ở tab <b>Tạo đề</b>, kéo xuống phần <b>Logo</b> và tải ảnh của bạn lên. Logo mới được dùng cho các đề xuất sau đó.</p>'],
+      ['Sửa mẫu Word', buoc('Mở tab <b>Mẫu và sao lưu</b>.', 'Bấm <b>Lưu mẫu đang dùng</b> ở mẫu cần sửa.', 'Sửa file đó bằng Word: phông chữ, lề, phần đầu trang.', 'Quay lại ứng dụng và bấm <b>Thay mẫu</b>.') + anh('de-mau-word', 'Ba mẫu: bản MyDTU, đề in cho sinh viên và đáp án') + luu('Giữ nguyên các chữ trong dấu <code>{{ }}</code>. Đó là chỗ ứng dụng điền nội dung.')],
+      ['Thêm một ô thông tin mới', '<p>Gõ một thẻ mới vào mẫu, ví dụ <code>{{PHONG_THI}}</code>. Sau khi thay mẫu, màn hình <b>Tạo đề</b> có thêm ô nhập tương ứng.</p>'],
+    ],
+  },
+  {
+    ma: 'chuyen-may-de-thi', app: 'de-thi', nhom: 'Giữ dữ liệu', ten: 'Sao lưu và chuyển ngân hàng đề sang máy khác',
+    tom: 'Một file sao lưu chứa mọi môn, câu hỏi và lịch sử đề.', anh: 'de-dang', tiep: ['ngan-hang-cau-hoi', 'mau-word-va-logo'],
+    phan: [
+      ['Chuyển sang máy khác', buoc('Trên máy cũ, mở <b>Mẫu và sao lưu</b> và bấm <b>Sao lưu</b>.', 'Chép file sao lưu sang máy mới bằng USB hoặc nơi lưu trữ riêng của bạn.', 'Trên máy mới, bấm <b>Khôi phục từ bản sao lưu</b> và chọn file đó.') + '<p>Cách này dùng được giữa Windows và macOS.</p>'],
+      ['Bảo vệ file sao lưu', luu('File sao lưu không được mã hoá. Ai có file đều đọc được câu hỏi và đáp án. Đừng gửi qua nhóm chat chung.') + '<p>Đặt mật khẩu cho máy và cất bản sao ở nơi chỉ bạn mở được.</p>'],
+      ['Khi nào nên sao lưu', '<ul><li>Sau khi nhập một lượng lớn câu hỏi.</li><li>Sau mỗi lần xuất đề chính thức.</li><li>Trước khi gỡ ứng dụng. Gỡ bản cài từ Microsoft Store sẽ xoá dữ liệu trên máy.</li></ul>'],
+    ],
+  },
+];
+
+export const HOI = [
+  ['Ai được dùng hai ứng dụng này?', 'Giảng viên Đại học Duy Tân. Các mẫu biểu, mã lớp và quy trình xuất file đều làm theo cách làm việc của trường. Vui lòng không chuyển bộ cài ra ngoài.'],
+  ['Dữ liệu sinh viên và đề thi nằm ở đâu?', 'Trên máy của bạn. Quản lý đề thi không kết nối Internet. Quản lý lớp học chỉ đưa lớp lên Google Drive của chính bạn khi bạn đăng nhập.'],
+  ['Ứng dụng có tự đẩy điểm hoặc đề lên MyDTU không?', 'Không. Ứng dụng tạo file đúng dạng, bạn tự tải file lên hệ thống.'],
+  ['Cập nhật bản mới có mất dữ liệu không?', 'Không, khi bạn cài đè lên bản cũ. Bạn vẫn nên sao lưu trước. Nếu đổi giữa bản cài trực tiếp và bản Microsoft Store thì cần chuyển dữ liệu bằng file sao lưu.'],
+  ['Có bản Quản lý đề thi cho Android không?', 'Chưa có. Hiện ứng dụng này chạy trên Windows và macOS.'],
+];
+
+export const CAI = {
+  windows: ['Windows', buoc('Tải bộ cài về. Nếu là file .zip thì giải nén trước.', 'Mở file cài và làm theo hướng dẫn trên màn hình.', 'Nếu Windows hiện cảnh báo SmartScreen, hãy chắc rằng file lấy từ trang này, rồi bấm <b>More info</b> và <b>Run anyway</b>.')],
+  macos: ['macOS', buoc('Mở file tải về và kéo ứng dụng vào thư mục <b>Applications</b>.', 'Mở ứng dụng. Lần đầu macOS sẽ chặn vì ứng dụng chưa đăng ký với Apple.', '<b>macOS 15 trở lên:</b> vào <b>System Settings</b>, <b>Privacy &amp; Security</b>, kéo xuống và bấm <b>Open Anyway</b>.', '<b>macOS 11 đến 14:</b> giữ phím Control, bấm vào ứng dụng, rồi chọn <b>Open</b>.') + '<p>Chỉ phải làm một lần cho mỗi bản cài.</p>'],
+  android: ['Android', buoc('Tải file .apk về điện thoại và chạm để mở.', 'Nếu máy hỏi, cho phép trình duyệt hoặc ứng dụng quản lý file <b>cài ứng dụng không rõ nguồn gốc</b>.', 'Bấm <b>Cài đặt</b>. Bản mới cài đè lên bản cũ, dữ liệu giữ nguyên.', 'Cài xong, bạn nên tắt lại quyền vừa cho phép.') + '<p>Chỉ có Quản lý lớp học.</p>'],
+};
+
+// Tìm kiếm: các từ cùng nghĩa. Mục nào chứa một từ trong nhóm thì tìm bằng những từ còn lại cũng ra.
+export const DONG_NGHIA = [
+  ['vắng', 'nghỉ học', 'chuyên cần', 'điểm danh'], ['muộn', 'trễ'], ['sao lưu', 'backup', 'dự phòng', 'khôi phục'],
+  ['Android', 'điện thoại', 'mobile', 'apk', 'máy tính bảng'], ['tráo', 'trộn đề', 'xáo đề', 'đảo đề', 'mã đề'],
+  ['Google Drive', 'đồng bộ', 'đám mây', 'cloud', 'đăng nhập'], ['dạy chung', 'dạy cùng', 'chia sẻ lớp', 'mời giảng viên'],
+  ['nhập từ file', 'import'], ['xuất', 'export'], ['Word', 'docx'], ['Excel', 'xls', 'xlsx'], ['macOS', 'macbook', 'máy mac', 'apple'],
+  ['khối lượng', 'kê giờ', 'giờ chuẩn', 'KL 05', 'KL 06'], ['điểm cộng', 'phát biểu', 'thưởng điểm'], ['trọng số', 'phần trăm', 'tỷ lệ'],
+  ['cài đặt', 'cài', 'setup', 'install'], ['huỷ lớp', 'rút môn', 'nghỉ môn'], ['trùng', 'lặp câu', 'đạo đề'], ['in đề', 'in phát', 'phiếu làm bài'],
+  ['bảo mật', 'riêng tư', 'mật khẩu', 'mã hoá'], ['Hoàn tác', 'undo', 'bấm nhầm'], ['thay', 'đổi logo', 'sửa logo'],
+];
+export const TIM_NHIEU = ['dán điểm từ Excel', 'trộn đề', 'dạy chung', 'sổ đầu bài', 'sao lưu', 'cài trên Mac'];
