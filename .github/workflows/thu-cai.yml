@@ -1,0 +1,64 @@
+name: Cài thử bộ cài
+on:
+  push:
+    branches: [claude/thu-cai]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        ban: [nhe-94MB, day-du-107MB]
+    steps:
+      - shell: pwsh
+        run: |
+          $u = if ('${{ matrix.ban }}' -eq 'nhe-94MB') { 'https://github.com/${{ github.repository }}/raw/claude/bo-cai-de-thi/tai/CaiDat-QuanLyDeThi-1.4.1.exe' } else { 'https://github.com/${{ github.repository }}/releases/download/de-thi-1.4.1/CaiDat-QuanLyDeThi-1.4.1.zip' }
+          $f = "$env:RUNNER_TEMP\a" + [IO.Path]::GetExtension($u)
+          curl.exe -sSL --fail -o $f $u
+          if ($f -like '*.zip') { Expand-Archive $f "$env:RUNNER_TEMP\z"; $f = (Get-ChildItem "$env:RUNNER_TEMP\z\*.exe").FullName }
+          $p = Start-Process $f '/S' -PassThru; if (-not $p.WaitForExit(240000)) { throw 'Cai qua lau' }
+          $app = Get-ChildItem $env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)} -Recurse -Filter QuanLyDeThiMydtu.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $app) { throw 'Khong thay ung dung sau khi cai' }
+          Start-Process $app.FullName; Start-Sleep 30
+          $ps = @(Get-Process QuanLyDeThiMydtu -ErrorAction SilentlyContinue); $w = $ps | Where-Object MainWindowHandle -ne 0 | Select-Object -First 1
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $m = New-Object Drawing.Bitmap $b.Width, $b.Height
+          [Drawing.Graphics]::FromImage($m).CopyFromScreen(0, 0, 0, 0, $m.Size); $m.Save("$PWD\anh.png")
+          echo "::notice::${{ matrix.ban }} ma thoat=$($p.ExitCode) tien trinh=$($ps.Count) cua so='$($w.MainWindowTitle)' noi cai=$($app.DirectoryName.Replace($env:USERPROFILE,'~'))"
+          if (-not $w) { throw 'Khong co cua so' }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'win-${{ matrix.ban }}', path: anh.png }
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, chip: Apple }
+          - { may: macos-15-intel, chip: Intel }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 12
+    steps:
+      - run: |
+          curl -sSL --fail -o d.tar.xz https://github.com/${{ github.repository }}/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-${{ matrix.chip }}.tar.xz
+          curl -sSL --fail -o l.dmg https://github.com/${{ github.repository }}/raw/main/tai/QuanLyLopHoc-1.1.0-mac.dmg
+          mkdir ra; open -W -a "Archive Utility" d.tar.xz & sleep 40; ls; AU=$(ls -d *.app 2>/dev/null | head -1)
+          [ -n "$AU" ] || tar -xJf d.tar.xz
+          hdiutil attach -nobrowse -mountpoint "$PWD/dia" l.dmg >/dev/null; cp -R dia/*.app ra/; mv *.app ra/
+          loi=0
+          for a in ra/*.app; do
+            t=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$a/Contents/Info.plist")
+            codesign --verify --deep --strict "$a" && ky=dat || ky=loi
+            open "$a"; sleep 20
+            pgrep -f "Contents/MacOS/$t" >/dev/null && c=co || { c=khong; loi=1; }
+            screencapture -x "anh-$(basename "$a" .app | iconv -f utf-8 -t ascii//TRANSLIT | tr -cd 'a-zA-Z').png" || true
+            echo "::notice::${{ matrix.chip }} | $(basename "$a") | chu ky=$ky | dang chay=$c | bam dup giai nen=${AU:-khong thu duoc}"
+            pkill -f "Contents/MacOS/$t" || true
+          done
+          exit $loi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'mac-${{ matrix.chip }}', path: 'anh-*.png' }
