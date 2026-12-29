@@ -169,10 +169,10 @@ export const BAI = [
   },
   {
     ma: 'nhap-tu-excel-word', app: 'de-thi', nhom: 'Bắt đầu', ten: 'Nhập hàng loạt câu hỏi từ Excel hoặc Word',
-    tom: 'Đưa bộ câu hỏi có sẵn vào ứng dụng, không gõ lại từng câu.', anh: 'de-cau-hoi', tiep: ['ngan-hang-cau-hoi', 'dang-cau-hoi'],
+    tom: 'Đưa bộ câu hỏi có sẵn vào ứng dụng, không gõ lại từng câu.', anh: 'de-nhap-file', tiep: ['ngan-hang-cau-hoi', 'dang-cau-hoi'],
     phan: [
       ['Dùng file Excel mẫu', buoc('Ở tab <b>Câu hỏi</b>, bấm <b>Tải file Excel mẫu</b>.', 'Điền câu hỏi vào đúng cột. Cột mã dạng của câu tự luận để trống được.', 'Bấm <b>Nhập từ file</b> và chọn file vừa điền.', 'Xem lại danh sách ứng dụng đọc được rồi xác nhận nhập.')],
-      ['Nhập từ Word', '<p>Bấm <b>Nhập từ file</b> và chọn file Word có câu hỏi. Sau khi đọc, bạn gán dạng cho các câu chưa có dạng rồi mới lưu.</p>' + luu('Thử trước với một file vài câu. Khi ứng dụng đọc đúng cách trình bày của bạn, hãy nhập cả file.')],
+      ['Nhập từ Word', '<p>Bấm <b>Nhập từ file</b> và chọn file Word có câu hỏi. Sau khi đọc, bạn gán dạng cho các câu chưa có dạng rồi mới lưu.</p>' + anh('de-nhap-file', 'Xem lại từng câu và gán dạng trước khi nhập') + luu('Thử trước với một file vài câu. Khi ứng dụng đọc đúng cách trình bày của bạn, hãy nhập cả file.')],
       ['Chọn cách nào', bang(['Nên dùng', 'Khi'], ['Excel', 'Nhiều câu trắc nghiệm, cần gán dạng ngay'], ['Word', 'Đã có sẵn đề cũ, có hình hoặc công thức'], ['Nhập trực tiếp', 'Thêm vài câu lẻ'])],
     ],
   },
@@ -189,7 +189,7 @@ export const BAI = [
     ma: 'tao-de', app: 'de-thi', nhom: 'Soạn đề', ten: 'Tạo một đề thi từ đầu đến cuối',
     tom: 'Chọn cấu trúc, điền thông tin, bốc câu và đổi câu chưa ưng.', anh: 'de-tao-de', tiep: ['xuat-de-word', 'dang-cau-hoi'],
     phan: [
-      ['Chọn cấu trúc đề', '<p>Ở tab <b>Tạo đề</b>, nhập số câu cho từng dạng và điểm cho cả phần. Ứng dụng tự chia điểm mỗi câu. Dòng trên cùng cho biết tổng số câu và tổng điểm.</p>' + bang(['Phần', 'Số câu', 'Điểm cả phần', 'Mỗi câu'], ['Trắc nghiệm', '10', '3', '0,3'], ['Câu hỏi ngắn', '5', '3', '0,6'], ['Tự luận', '1', '4', '4']) + anh('de-tao-de', 'Cấu trúc đề bên trái, thông tin in trên đề bên phải')],
+      ['Chọn cấu trúc đề', '<p>Ở tab <b>Tạo đề</b>, nhập số câu cho từng dạng và điểm cho cả phần. Ứng dụng tự chia điểm mỗi câu. Dòng trên cùng cho biết tổng số câu và tổng điểm.</p>' + bang(['Phần', 'Số câu', 'Điểm cả phần', 'Mỗi câu'], ['Trắc nghiệm', '10', '3', '0,3'], ['Câu hỏi ngắn', '3', '3', '1'], ['Tự luận', '1', '4', '4']) + anh('de-tao-de', 'Cấu trúc đề bên trái, thông tin in trên đề bên phải')],
       ['Điền thông tin in trên đề', '<p>Gồm trường, khoa, bộ môn, tên môn, khối lớp, học kỳ, thời gian làm bài, có dùng tài liệu hay không, trưởng bộ môn và giảng viên ra đề. <b>Lần ra đề trong kỳ</b> ghép với A, B, C, D thành mã đề, ví dụ 1A.</p>'],
       ['Bốc câu và xem lại', buoc('Bấm <b>Bốc câu hỏi</b>.', 'Đọc lại đề ở phần <b>Đề đã bốc</b>.', 'Câu nào chưa ưng thì bấm <b>Đổi câu</b> bên cạnh câu đó.') + anh('de-da-boc', 'Mỗi câu ghi mã dạng và số lần đã ra đề')],
       ['Khi có cảnh báo trùng đề', '<p>Ứng dụng so đề mới với từng đề trong 3 đề gần nhất của môn. Nếu trùng quá 30%, bạn sẽ thấy cảnh báo. Đổi bớt câu đã dùng, hoặc thêm câu mới vào ngân hàng.</p>'],
@@ -197,13 +197,13 @@ export const BAI = [
   },
   {
     ma: 'xuat-de-word', app: 'de-thi', nhom: 'Xuất đề', ten: 'Xuất đề: bản MyDTU, bốn mã đề và đáp án',
-    tom: 'Mỗi lần xuất có đủ file cho khâu duyệt đề, in đề và chấm bài.', anh: 'de-da-boc', tiep: ['mau-word-va-logo', 'tao-de'],
+    tom: 'Mỗi lần xuất có đủ file cho khâu duyệt đề, in đề và chấm bài.', anh: 'de-da-xuat', tiep: ['mau-word-va-logo', 'tao-de'],
     phan: [
       ['Các file nhận được', '<p>Bấm <b>Xuất đề</b> ở phần Đề đã bốc. Trên Windows, đề được lưu mặc định trong thư mục “De thi” của Documents.</p>' + bang(['File', 'Dùng để'], ['Bản tải lên MyDTU', 'Đưa lên hệ thống duyệt đề'], ['Bốn mã đề A, B, C, D', 'In phát cho sinh viên'], ['Đáp án', 'In nộp khảo thí để chấm bài'])],
       ['Bốn mã đề khác nhau ở đâu', '<p>Chỉ phần trắc nghiệm được tráo. Câu hỏi ngắn và tự luận giống nhau ở cả bốn mã. Phương án như “A,B,C đều đúng” luôn nằm cuối để không sai nghĩa khi tráo.</p>'],
       ['Phiếu làm bài', '<p>Số ô trả lời trắc nghiệm và số khung câu hỏi ngắn đúng bằng số câu của đề. Phiếu nằm trong 3 trang đầu, đề bắt đầu từ trang 4.</p>'],
       ['Trước khi in', '<ul><li>Mở từng file bằng Word, xem ngắt trang và công thức.</li><li>So đáp án của ít nhất một mã đề với bản in.</li><li>File có ghi tên giảng viên và tên môn trong thuộc tính, người nhận file xem được.</li></ul>'],
-      ['Xem lại đề cũ', '<p>Tab <b>Đề đã xuất</b> lưu lịch sử các đề. Ứng dụng dùng lịch sử này để tính mức trùng, nên đừng xoá các đề gần đây nếu không cần.</p>'],
+      ['Xem lại đề cũ', '<p>Tab <b>Đề đã xuất</b> lưu lịch sử các đề. Ứng dụng dùng lịch sử này để tính mức trùng, nên đừng xoá các đề gần đây nếu không cần.</p>' + anh('de-da-xuat', 'Mở thư mục chứa đề, xuất lại hoặc xoá từng đề')],
     ],
   },
   {
@@ -217,9 +217,9 @@ export const BAI = [
   },
   {
     ma: 'chuyen-may-de-thi', app: 'de-thi', nhom: 'Giữ dữ liệu', ten: 'Sao lưu và chuyển ngân hàng đề sang máy khác',
-    tom: 'Một file sao lưu chứa mọi môn, câu hỏi và lịch sử đề.', anh: 'de-dang', tiep: ['ngan-hang-cau-hoi', 'mau-word-va-logo'],
+    tom: 'Một file sao lưu chứa mọi môn, câu hỏi và lịch sử đề.', anh: 'de-sao-luu', tiep: ['ngan-hang-cau-hoi', 'mau-word-va-logo'],
     phan: [
-      ['Chuyển sang máy khác', buoc('Trên máy cũ, mở <b>Mẫu và sao lưu</b> và bấm <b>Sao lưu</b>.', 'Chép file sao lưu sang máy mới bằng USB hoặc nơi lưu trữ riêng của bạn.', 'Trên máy mới, bấm <b>Khôi phục từ bản sao lưu</b> và chọn file đó.') + '<p>Cách này dùng được giữa Windows và macOS.</p>'],
+      ['Chuyển sang máy khác', buoc('Trên máy cũ, mở <b>Mẫu và sao lưu</b> và bấm <b>Sao lưu</b>.', 'Chép file sao lưu sang máy mới bằng USB hoặc nơi lưu trữ riêng của bạn.', 'Trên máy mới, bấm <b>Khôi phục từ bản sao lưu</b> và chọn file đó.') + '<p>Cách này dùng được giữa Windows và macOS.</p>' + anh('de-sao-luu', 'Khôi phục sẽ thay dữ liệu hiện tại, ứng dụng giữ lại một bản của dữ liệu cũ')],
       ['Bảo vệ file sao lưu', luu('File sao lưu không được mã hoá. Ai có file đều đọc được câu hỏi và đáp án. Đừng gửi qua nhóm chat chung.') + '<p>Đặt mật khẩu cho máy và cất bản sao ở nơi chỉ bạn mở được.</p>'],
       ['Khi nào nên sao lưu', '<ul><li>Sau khi nhập một lượng lớn câu hỏi.</li><li>Sau mỗi lần xuất đề chính thức.</li><li>Trước khi gỡ ứng dụng.</li></ul>'],
     ],
