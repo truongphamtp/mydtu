@@ -6,7 +6,7 @@ export const TAI = {
   'de-thi': { windows: '', macos: '', android: null }, // null = chưa có bản này
 };
 // Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
-export const DANG_KY = '';
+export const DANG_KY = 'https://script.google.com/macros/s/AKfycbzcelwgnTzO9J3rvI7ErrBFdPSpoAGSZX9CqkmJqpODh9DSFE5CwNeAg3ESEkVjjCRJ/exec';
 export const LIEN_HE = 'https://github.com/truongphamtp/quan-ly-lop-hoc-web/issues';
 export const NGAY = '29/12/2026';
 
