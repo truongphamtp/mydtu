@@ -26,4 +26,4 @@ Bộ cài nằm trong kho công khai, nên bước nhập email chỉ áp dụng
 
 ## Ảnh chụp màn hình
 
-Mỗi ảnh có hai file webp không nén mất nét: `<tên>.webp` (gấp đôi, cho màn hình nét cao) và `<tên>-1x.webp` (đúng cỡ thật). Trang hiện ảnh ở 100% cỡ thật, đừng thu nhỏ vì chữ sẽ mờ. Mã `?v=` tự đổi khi thay ảnh.
+Chụp ở cửa sổ khoảng 1000x625, nét gấp đôi. Chụp cửa sổ rộng hơn thì chữ trong ảnh nhỏ và mờ. Mỗi ảnh có hai file webp không nén mất nét: `<tên>.webp` (màn hình nét cao) và `<tên>-1x.webp` (800x500, đúng cỡ hiện trên trang). Mã `?v=` tự đổi khi thay ảnh.
