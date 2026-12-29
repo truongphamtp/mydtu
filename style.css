@@ -64,7 +64,7 @@ dialog form{display:flex;gap:10px;padding:14px;border-bottom:1px solid var(--lin
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 article h3{font-size:20px;margin:26px 0 8px}
 .moi{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 64px}.moi h3{color:var(--a);margin:0 0 10px}.moi ul{margin:0;padding-left:22px}.moi li{margin-bottom:8px}
-@media(max-width:700px){figure:not(.phones figure) img{max-width:none;width:760px}}
+@media(max-width:700px){figure:not(.phones figure) img{max-width:none;width:580px}}
 .phones a{box-shadow:none}
 .lop-hoc .thumb img[width="800"]{margin-left:-184px;clip-path:inset(0 0 0 184px round 6px 0 0 0)}
 .thumb img[src*="de-sao-luu"]{margin:-185px 0 0 -245px}
