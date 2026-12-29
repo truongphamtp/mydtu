@@ -51,7 +51,7 @@ mkdirSync('blog', { recursive: true });
 
 trang({
   file: 'index.html', ten: 'Công cụ giảng viên', tom: 'Hai ứng dụng cho giảng viên Đại học Duy Tân: Quản lý lớp học và Quản lý đề thi.',
-  than: (g) => `<section class="band intro"><div><h1>Bớt giấy tờ sau mỗi giờ dạy</h1><p>Hai ứng dụng dành riêng cho giảng viên Đại học Duy Tân, từ buổi điểm danh đầu kỳ đến đề thi cuối kỳ. Dữ liệu nằm trên máy của bạn.</p>
+  than: (g) => `<section class="band intro"><div><h1>Đơn giản hóa thủ tục sau mỗi giờ dạy</h1><p>Hai ứng dụng dành riêng cho giảng viên Đại học Duy Tân, từ buổi điểm danh đầu kỳ đến đề thi cuối kỳ. Dữ liệu nằm trên máy của bạn.</p>
 <div class="ask"><button data-mo type="button">Bạn muốn làm gì? Gõ tên tính năng</button><p>Hay tìm: ${TIM_NHIEU.map((t) => `<button data-mo="${t}" type="button">${t}</button>`).join('')}</p></div></div></section>
 <section class="duo">
 ${Object.entries(APP).map(([k, a]) => `<div class="${k}"><img class="ico" src="anh/${a.icon}" alt=""><h2>${a.ten}</h2><p>${a.tom}</p><p class="act"><a class="btn" href="${k}.html">Xem tính năng</a><a href="blog/index.html#${k}">Đọc hướng dẫn</a></p><p class="os">${k === 'lop-hoc' ? 'Windows, macOS, Android' : 'Windows, macOS'}</p><div class="win"><img src="anh/${k === 'lop-hoc' ? 'lop-diem-danh' : 'de-da-boc'}.webp" alt="Màn hình ${a.ten}"></div></div>`).join('\n')}
