@@ -133,7 +133,7 @@ const muc = [
   ...BAI.flatMap((b) => [{ u: `blog/${b.ma}.html`, t: b.ten, c: b.app, n: b.nhom, x: b.tom, b: 1 },
     ...b.phan.map(([t, n]) => ({ u: `blog/${b.ma}.html#${neo(t)}`, t, c: b.app, n: b.ten, x: chu(n) }))]),
   ...Object.entries(CAI).map(([h, [t, n]]) => ({ u: `tai-ve.html#cai-${h}`, t: `Cài đặt trên ${t}`, c: '', n: 'Tải về và cài đặt', x: chu(n) })),
-  ...Object.entries(MOI).flatMap(([k, ds]) => ds.map(([v, y]) => ({ u: 'tai-ve.html#diem-moi', t: `Điểm mới của bản ${v}`, c: k, n: 'Tải về và cài đặt', x: y.join(' ') }))),
+  ...Object.entries(MOI).flatMap(([k, ds]) => ds.map(([v, y]) => ({ u: 'tai-ve.html#diem-moi', t: `Điểm mới của bản ${v}`, c: k, n: 'Tải về và cài đặt', x: bo(y.join(' ')) }))),
   ...HOI.map(([t, n]) => ({ u: `index.html#${neo(t)}`, t, c: '', n: 'Câu hỏi thường gặp', x: chu(n) })),
 ].map((m) => {
   const co = ` ${neo(`${m.t} ${m.x}`)}-`;

@@ -2,17 +2,17 @@
 
 /** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". Nhiều file cho một máy thì viết { 'chip Apple': '…', 'chip Intel': '…' }. */
 export const TAI = {
-  'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.1.0.exe', macos: 'tai/QuanLyLopHoc-1.1.0-mac.dmg', android: 'tai/QuanLyLopHoc-1.1.0.apk' },
+  'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.2.0.exe', macos: 'tai/QuanLyLopHoc-1.2.0-mac.dmg', android: 'tai/QuanLyLopHoc-1.2.0.apk' },
   'de-thi': { windows: 'tai/CaiDat-QuanLyDeThi-1.4.1.exe', macos: { 'chip Apple': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Apple.tar.xz', 'chip Intel': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Intel.tar.xz' } },
 };
 // Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
 export const DANG_KY = 'https://script.google.com/macros/s/AKfycbzcelwgnTzO9J3rvI7ErrBFdPSpoAGSZX9CqkmJqpODh9DSFE5CwNeAg3ESEkVjjCRJ/exec';
 export const LIEN_HE = 'https://github.com/truongphamtp/quan-ly-lop-hoc-web/issues';
-export const NGAY = '29/12/2026';
+export const NGAY = '30/12/2026';
 
 export const APP = {
   'lop-hoc': {
-    ten: 'Quản lý lớp học', ban: '1.1.0', icon: 'icon-lop-hoc.svg',
+    ten: 'Quản lý lớp học', ban: '1.2.0', icon: 'icon-lop-hoc.svg',
     he: { windows: 'Windows 10, 11', macos: 'macOS 11 trở lên', android: 'Điện thoại và máy tính bảng' },
     tom: 'Điểm danh, tính điểm, chia nhóm, rồi xuất điểm, sổ đầu bài và phiếu kê khối lượng theo mẫu của trường.',
   },
@@ -31,6 +31,7 @@ export const TINH_NANG = {
     ['Chia nhóm một lần, dùng cả kỳ', 'Chia ngẫu nhiên, dán danh sách từ Excel hoặc chọn tay. Chấm một điểm cho cả nhóm, rồi chỉnh phần trăm hưởng của từng người.', 'lop-nhom', 'Các nhóm với đề tài và nhóm trưởng', 'chia-nhom'],
     ['Xuất điểm vào đúng file của hệ thống', 'Kéo file CLASS_….xls tải từ hệ thống vào. Ứng dụng nhận ra cột điểm, đối chiếu từng mã sinh viên, cảnh báo chỗ thiếu rồi mới xuất .xlsx.', 'lop-xuat-diem', 'Xem trước điểm trước khi xuất', 'xuat-diem'],
     ['Sổ đầu bài điền sẵn từ dữ liệu điểm danh', 'Ngày, thứ, giờ, số sinh viên có mặt lấy từ các buổi đã điểm danh. Bạn chỉ thêm phòng và nội dung bài giảng.', 'lop-so-dau-bai', 'Bảng nhập liệu cho sổ đầu bài', 'so-dau-bai'],
+    ['Lấy cột điểm và nội dung từ đề cương', 'Chọn file Word đề cương môn học. Ứng dụng nhận ra cơ cấu điểm và chia nội dung cho từng buổi theo lịch dạy, bạn xem trước rồi mới điền.', 'lop-de-cuong', 'Xem trước nội dung lấy từ đề cương', 'lay-tu-de-cuong'],
     ['Phiếu kê khối lượng KL 05 và KL 06', 'Mỗi học kỳ một phiếu, mỗi lớp một dòng, mỗi phiếu in vừa một trang A4.', 'lop-phieu-ke', 'Phiếu kê khối lượng của học kỳ', 'phieu-ke-khoi-luong'],
   ],
   'de-thi': [
@@ -52,12 +53,24 @@ const bang = (h, ...r) => `<div class="scroll"><table><thead><tr>${h.map((x) => 
 export const BAI = [
   {
     ma: 'tao-lop-dau-tien', app: 'lop-hoc', nhom: 'Bắt đầu', ten: 'Tạo lớp đầu tiên từ file danh sách của trường',
-    tom: 'Kéo một file vào là có đủ sinh viên và lịch học, không phải gõ lại.', anh: 'lop-tao-lop', tiep: ['diem-danh', 'quy-dinh-chuyen-can'],
+    tom: 'Kéo một file vào là có đủ sinh viên và lịch học, không phải gõ lại.', anh: 'lop-tao-lop', tiep: ['lay-tu-de-cuong', 'diem-danh'],
     phan: [
-      ['Cần chuẩn bị', '<p>File danh sách lớp tải từ hệ thống của trường, tên dạng <code>DiemDanh_….xls</code>. File này có sẵn mã sinh viên, họ tên, ngày sinh và các buổi học.</p>'],
-      ['Tạo lớp', buoc('Bấm <b>Tạo lớp mới</b> ở cuối cột bên trái.', 'Kéo file <code>DiemDanh_….xls</code> vào khung, hoặc bấm vào khung để chọn file. Ứng dụng báo số sinh viên và số buổi học đọc được.', 'Xem lại <b>Tên lớp</b>, <b>Mã lớp</b> và <b>Học kỳ</b>. Mã lớp được lấy từ tên file.', 'Chọn <b>Loại hình</b> (LEC, LAB, PRJ…). Mục này dùng cho phiếu kê khối lượng cuối kỳ.', 'Thêm các cột điểm và trọng số, rồi bấm <b>Tạo lớp</b>.') + anh('lop-tao-lop', 'Hộp thoại Tạo lớp mới')],
+      ['Cần chuẩn bị', '<p>File danh sách lớp tải từ hệ thống của trường, tên dạng <code>DiemDanh_….xls</code>. File này có sẵn mã sinh viên, họ tên, ngày sinh và các buổi học.</p><p>Có thêm file Word đề cương môn học (.doc, .docx) thì ứng dụng điền luôn cột điểm và nội dung từng buổi. Phần này không bắt buộc.</p>'],
+      ['Tạo lớp', buoc('Bấm <b>Tạo lớp mới</b> ở cuối cột bên trái.', 'Kéo file <code>DiemDanh_….xls</code> vào khung, hoặc bấm vào khung để chọn file. Ứng dụng báo số sinh viên và số buổi học đọc được.', 'Nếu có đề cương, kéo file Word vào khung thứ hai.', 'Xem lại <b>Tên môn học</b>, <b>Mã môn</b>, <b>Số hiệu</b>, <b>Lớp</b>, <b>Học kỳ</b> và <b>Loại hình</b>. Ứng dụng điền sẵn theo mã lớp, bạn sửa được nếu chưa đúng.', 'Kiểm tra các cột điểm và trọng số, rồi bấm <b>Tạo lớp</b>.') + anh('lop-tao-lop', 'Hộp thoại Tạo lớp mới')],
       ['Đặt tên cột điểm cho đúng', '<p>Đặt tên cột giống tên trên hệ thống, ví dụ “Chuyên cần”. Đến lúc xuất điểm, ứng dụng dựa vào tên này để tự ghép file với cột.</p>' + luu('Lớp thứ hai trở đi, chọn <b>Chép từ lớp…</b> ở mục Cột điểm và quy định để khỏi nhập lại.')],
+      ['Sắp xếp danh sách lớp', '<p>Kéo thả một lớp ở cột bên trái để đổi thứ tự trong cùng học kỳ. Cần thêm chỗ cho bảng thì bấm nút cạnh chữ <b>Lớp học</b>, hoặc nhấn Ctrl+B (trên Mac là ⌘B), để ẩn hay hiện cột này.</p>'],
       ['Chưa có file danh sách', '<p>Bạn vẫn tạo được lớp trống. Khi có file, vào tab <b>Sinh viên</b> và bấm <b>Cập nhật từ file…</b></p>'],
+    ],
+  },
+  {
+    ma: 'lay-tu-de-cuong', app: 'lop-hoc', nhom: 'Bắt đầu', ten: 'Điền cột điểm và sổ đầu bài từ đề cương môn học',
+    tom: 'Chọn file Word đề cương, ứng dụng đọc cơ cấu điểm và chia nội dung theo lịch dạy.', anh: 'lop-de-cuong', tiep: ['tao-lop-dau-tien', 'so-dau-bai'],
+    phan: [
+      ['Cần chuẩn bị', '<p>File Word của đề cương môn học, dạng .doc hoặc .docx, có phần cơ cấu đánh giá và chương trình học.</p>'],
+      ['Khi tạo lớp mới', '<p>Trong hộp <b>Tạo lớp mới</b>, kéo đề cương vào khung thứ hai. Cột điểm được thêm ngay bên dưới, nội dung các buổi được điền khi bạn bấm <b>Tạo lớp</b>.</p>'],
+      ['Với lớp đã có', buoc('Mở tab <b>Sổ đầu bài</b> và bấm <b>Điền theo đề cương…</b>, hoặc vào <b>Quy định &amp; cài đặt</b> và bấm <b>Chọn đề cương…</b>', 'Chọn file đề cương.', 'Ở phần <b>Cột điểm</b>, bỏ dấu những cột không cần và sửa tên, trọng số nếu muốn.', 'Ở phần <b>Nội dung sổ đầu bài</b>, xem trước nội dung của từng buổi.', 'Bấm <b>Điền vào lớp</b>. Chưa ưng thì bấm <b>Hoàn tác</b>.') + anh('lop-de-cuong', 'Xem trước cột điểm và nội dung trước khi điền')],
+      ['Ứng dụng giữ lại những gì', '<ul><li>Điểm đã nhập còn nguyên. Cột lớp đã có chỉ đổi trọng số.</li><li>Buổi đã có nội dung không bị thay, trừ khi bạn chọn <b>Ghi đè</b>.</li><li>Điểm thi cuối kỳ do trường nhập nên không được chọn sẵn.</li></ul>' + luu('Lịch của lớp dài hay ngắn hơn đề cương thì nội dung được chia lại cho vừa số buổi. Hãy đọc lại trước khi in sổ.')],
+      ['Lớp sau cùng môn', '<p>Lớp tạo sau có cùng môn và loại hình tự lấy lại đề cương này, bạn không phải chọn file nữa. Nếu đang có nhiều lớp cùng môn, bạn điền được cho các lớp đó trong một lần.</p>'],
     ],
   },
   {
@@ -76,9 +89,9 @@ export const BAI = [
     ma: 'quy-dinh-chuyen-can', app: 'lop-hoc', nhom: 'Điểm', ten: 'Đặt quy định chuyên cần và điểm cộng',
     tom: 'Mức trừ, số lần nghỉ được miễn, muộn quy đổi và thứ tự cột nhận điểm cộng.', anh: 'lop-quy-dinh', tiep: ['bang-diem', 'xuat-diem'],
     phan: [
-      ['Các mức có thể đặt', '<p>Vào tab <b>Quy định &amp; cài đặt</b>, phần <b>Chuyên cần</b>. Mỗi lớp có quy định riêng.</p>' + bang(['Mục', 'Ý nghĩa'], ['Điểm ban đầu', 'Điểm khi không vắng buổi nào'], ['Trừ mỗi buổi vắng', 'Số điểm trừ cho một buổi vắng'], ['Trừ mỗi buổi có phép', 'Đặt 0 nếu có phép không bị trừ'], ['Số lần nghỉ được miễn', 'Những lần nghỉ đầu tiên không bị trừ'], ['Số lần muộn bằng 1 vắng', 'Đặt 0 nếu đi muộn không bị trừ'], ['Lần muộn còn lẻ', 'Bỏ qua, hoặc trừ theo tỷ lệ'], ['Cảnh báo từ số buổi vắng', 'Đánh dấu sinh viên vắng nhiều']) + anh('lop-quy-dinh', 'Phần cột điểm và chuyên cần')],
+      ['Các mức có thể đặt', '<p>Vào tab <b>Quy định &amp; cài đặt</b>, phần <b>Chuyên cần</b>. Mỗi lớp có quy định riêng. Lớp mới mặc định không miễn lần nghỉ nào.</p>' + bang(['Mục', 'Ý nghĩa'], ['Điểm ban đầu', 'Điểm khi không vắng buổi nào'], ['Trừ mỗi buổi vắng', 'Số điểm trừ cho một buổi vắng'], ['Trừ mỗi buổi có phép', 'Đặt 0 nếu có phép không bị trừ'], ['Số lần nghỉ được miễn', 'Những lần nghỉ đầu tiên không bị trừ'], ['Số lần muộn bằng 1 vắng', 'Đặt 0 nếu đi muộn không bị trừ'], ['Lần muộn còn lẻ', 'Bỏ qua, hoặc trừ theo tỷ lệ'], ['Cảnh báo từ số buổi vắng', 'Đánh dấu sinh viên vắng nhiều']) + anh('lop-quy-dinh', 'Phần cột điểm và chuyên cần')],
       ['Ví dụ cách tính', '<p>Điểm ban đầu 10, trừ 1 mỗi buổi vắng, miễn 1 lần nghỉ, 2 lần muộn bằng 1 vắng. Một sinh viên vắng 2 buổi và muộn 2 lần:</p>' + bang(['Bước', 'Kết quả'], ['Vắng 2 buổi, miễn 1', 'Tính 1 buổi vắng'], ['Muộn 2 lần', 'Thêm 1 buổi vắng'], ['10 trừ 2', '<b>8 điểm</b>'])],
-      ['Điểm cộng đi vào đâu', '<p>Ở phần <b>Điểm cộng</b>, chọn các cột nhận điểm cộng theo thứ tự và mức quy đổi. Điểm được cộng vào cột đầu tiên đến khi đạt tối đa, phần dư chuyển sang cột tiếp theo. Cột đã xuất không nhận thêm.</p>' + luu('Nếu chưa chọn cột nào, điểm cộng vẫn được ghi lại nhưng chưa tính vào điểm.')],
+      ['Điểm cộng đi vào đâu', '<p>Ở phần <b>Điểm cộng</b>, chọn các cột nhận điểm cộng theo thứ tự và mức quy đổi. Điểm được cộng vào cột đầu tiên đến khi đạt tối đa, phần dư chuyển sang cột tiếp theo. Cột đã xuất không nhận thêm.</p>' + luu('Lớp mới chưa chọn sẵn cột nào. Khi đó điểm cộng vẫn được ghi lại nhưng chưa tính vào điểm.')],
       ['Dùng lại cho lớp khác', '<p>Bấm <b>Lấy từ lớp khác…</b> để chép cột điểm, quy định chuyên cần và điểm cộng từ một lớp đã đặt sẵn. Cột đã có điểm được giữ nguyên cách tính.</p>'],
     ],
   },
@@ -113,10 +126,10 @@ export const BAI = [
   },
   {
     ma: 'so-dau-bai', app: 'lop-hoc', nhom: 'Hồ sơ', ten: 'Làm sổ đầu bài từ dữ liệu điểm danh',
-    tom: 'Ngày, giờ và sĩ số có sẵn. Bạn thêm phòng, địa điểm và nội dung bài giảng.', anh: 'lop-so-dau-bai', tiep: ['phieu-ke-khoi-luong', 'diem-danh'],
+    tom: 'Ngày, giờ và sĩ số có sẵn. Bạn thêm phòng, địa điểm và nội dung bài giảng.', anh: 'lop-so-dau-bai', tiep: ['lay-tu-de-cuong', 'phieu-ke-khoi-luong'],
     phan: [
       ['Tạo sổ', buoc('Mở tab <b>Sổ đầu bài</b>, kiểm tra họ tên giảng viên, tên môn, mã môn và lớp.', 'Nhập <b>Phòng</b>, <b>Địa điểm</b> và <b>Nội dung bài giảng</b> cho từng buổi.', 'Xem cột <b>Thứ tự giờ</b>. Ứng dụng suy từ giờ học, bấm vào số để sửa.', 'Bấm <b>Tạo sổ đầu bài…</b> và chọn nơi lưu.') + anh('lop-so-dau-bai', 'Cột Có mặt lấy từ dữ liệu điểm danh')],
-      ['Làm nhanh hơn', '<ul><li>Nhập phòng và nội dung ngay lúc điểm danh, cuối kỳ khỏi nhớ lại.</li><li>Nhập địa điểm cho một buổi rồi bấm <b>Điền địa điểm cho buổi cùng thứ</b>.</li><li>Đánh dấu <b>Chỉ các buổi đã điểm danh</b> nếu nộp giữa kỳ.</li></ul>' + luu('Buổi chưa nhập nội dung sẽ giữ dòng chấm để bạn viết tay. Nội dung quá dài được nhắc để không tràn ô.')],
+      ['Làm nhanh hơn', '<ul><li>Có đề cương môn học thì bấm <b>Điền theo đề cương…</b> để điền nội dung cho mọi buổi.</li><li>Nhập phòng và nội dung ngay lúc điểm danh, cuối kỳ khỏi nhớ lại.</li><li>Nhập địa điểm cho một buổi rồi bấm <b>Điền địa điểm cho buổi cùng thứ</b>.</li><li>Đánh dấu <b>Chỉ các buổi đã điểm danh</b> nếu nộp giữa kỳ.</li></ul>' + luu('Buổi chưa nhập nội dung sẽ giữ dòng chấm để bạn viết tay. Nội dung quá dài được nhắc để không tràn ô.')],
       ['Khi trường đổi mẫu', '<p>Cuối trang có chỗ tải mẫu .xlsx mới. Ứng dụng chỉ điền vào các ô trống và không sửa phần khác. Bấm <b>Dùng lại mẫu có sẵn</b> để quay về mẫu ban đầu.</p>'],
     ],
   },
@@ -124,8 +137,8 @@ export const BAI = [
     ma: 'phieu-ke-khoi-luong', app: 'lop-hoc', nhom: 'Hồ sơ', ten: 'Kê khối lượng cuối kỳ theo mẫu KL 05 và KL 06',
     tom: 'Các lớp trong kỳ tự vào phiếu, mỗi lớp một dòng, mỗi phiếu một trang A4.', anh: 'lop-phieu-ke', tiep: ['so-dau-bai', 'cap-nhat-danh-sach'],
     phan: [
-      ['Lập phiếu', buoc('Ở cột bên trái, bấm <b>Phiếu kê khối lượng</b> dưới tên học kỳ.', 'Điền thông tin giảng viên. Lần sau thông tin này có sẵn. Đã có phiếu cũ thì bấm <b>Lấy từ phiếu cũ…</b>', 'Kiểm tra <b>Loại hình</b>, sĩ số và giờ của từng lớp. Bỏ dấu ở cột <b>Kê</b> nếu không kê lớp đó.', 'Nhập ngày thi và số lượng bài ở phần chấm bài.', 'Xem hết các nhắc nhở, rồi bấm <b>Xuất phiếu kê…</b>') + anh('lop-phieu-ke', 'Khung vàng liệt kê những chỗ còn thiếu')],
-      ['Giờ quy định và giờ thực tế', '<p>Giờ quy định lấy mức 15, 30 hoặc 45 gần nhất với số giờ trong lịch. Giờ thực tế ban đầu bằng giờ quy định. Lớp nào khác thì sửa ngay trong bảng.</p>'],
+      ['Lập phiếu', buoc('Ở cột bên trái, bấm <b>Phiếu kê khối lượng</b> dưới tên học kỳ.', 'Điền thông tin giảng viên. Lần sau thông tin này có sẵn. Đã có phiếu cũ thì bấm <b>Lấy từ phiếu cũ…</b>', 'Kiểm tra <b>Loại hình</b>, số tín chỉ, sĩ số và giờ của từng lớp. Bỏ dấu ở cột <b>Kê</b> nếu không kê lớp đó.', 'Nhập ngày thi và số lượng bài ở phần chấm bài.', 'Xem hết các nhắc nhở, rồi bấm <b>Xuất phiếu kê…</b>') + anh('lop-phieu-ke', 'Khung vàng liệt kê những chỗ còn thiếu')],
+      ['Giờ quy định và giờ thực tế', '<p>Giờ quy định tính 15 giờ cho mỗi tín chỉ. Số tín chỉ được điền sẵn theo mã môn và loại hình, bạn sửa được. Môn chưa có trong danh mục thì ứng dụng lấy mức 15, 30 hoặc 45 gần nhất với lịch. Riêng Tranh tài giải pháp 396 và 496 tính 45 giờ. Giờ thực tế ban đầu bằng giờ quy định. Lớp nào khác thì sửa ngay trong bảng.</p>'],
       ['In phiếu', '<p>Mỗi phiếu nằm gọn một trang A4, số dòng trống tự cân đối.</p>' + luu('Trước khi in, mở file bằng Excel và xem trước trang in để chắc mỗi phiếu đúng một trang.')],
     ],
   },
@@ -245,6 +258,7 @@ export const DONG_NGHIA = [
   ['Android', 'điện thoại', 'mobile', 'apk', 'máy tính bảng'], ['tráo', 'trộn đề', 'xáo đề', 'đảo đề', 'mã đề'],
   ['Google Drive', 'đồng bộ', 'đám mây', 'cloud', 'đăng nhập'], ['dạy chung', 'dạy cùng', 'chia sẻ lớp', 'mời giảng viên'],
   ['nhập từ file', 'import'], ['xuất', 'export'], ['Word', 'docx'], ['Excel', 'xls', 'xlsx'], ['macOS', 'macbook', 'máy mac', 'apple'],
+  ['đề cương', 'syllabus', 'chương trình học', 'kế hoạch giảng dạy'], ['ẩn cột', 'thu gọn'], ['kéo thả', 'sắp xếp', 'đổi thứ tự'], ['tín chỉ', 'số TC'],
   ['khối lượng', 'kê giờ', 'giờ chuẩn', 'KL 05', 'KL 06'], ['điểm cộng', 'phát biểu', 'thưởng điểm'], ['trọng số', 'phần trăm', 'tỷ lệ'],
   ['cài đặt', 'cài', 'setup', 'install'], ['huỷ lớp', 'rút môn', 'nghỉ môn'], ['trùng', 'lặp câu', 'đạo đề'], ['in đề', 'in phát', 'phiếu làm bài'],
   ['bảo mật', 'riêng tư', 'mật khẩu', 'mã hoá'], ['Hoàn tác', 'undo', 'bấm nhầm'], ['thay', 'đổi logo', 'sửa logo'],
@@ -269,6 +283,6 @@ export const RIENG = {
 
 // Điểm mới theo phiên bản, mới nhất ở trên: [phiên bản, [điểm mới…]]
 export const MOI = {
-  'lop-hoc': [['1.1.0', ['Có sẵn mẫu sổ đầu bài mới của trường, cột nội dung bài giảng rộng hơn.', 'Phiếu kê khối lượng in vừa một trang A4, giờ quy định tự về 15, 30, 45.', 'Bảng điểm in đậm các cột chính để dễ đọc.']]],
+  'lop-hoc': [['1.2.0', ['<a href="blog/lay-tu-de-cuong.html">Lấy cột điểm và nội dung sổ đầu bài</a> từ file Word đề cương môn học. Lớp sau cùng môn tự dùng lại.', 'Tự điền tên môn, loại hình và số tín chỉ theo mã lớp. Giờ quy định tính theo tín chỉ.', 'Kéo thả để đổi thứ tự lớp, ẩn hiện cột lớp học bằng Ctrl+B (Mac: ⌘B).', 'Lớp mới mặc định không miễn lần nghỉ nào và chưa chọn cột nhận điểm cộng. Lớp đã tạo giữ nguyên quy định.']], ['1.1.0', ['Có sẵn mẫu sổ đầu bài mới của trường, cột nội dung bài giảng rộng hơn.', 'Phiếu kê khối lượng in vừa một trang A4, giờ quy định tự về 15, 30, 45.', 'Bảng điểm in đậm các cột chính để dễ đọc.']]],
   'de-thi': [['1.4.1', ['Bộ cài nhẹ hơn. Bản macOS tách riêng cho chip Apple và chip Intel.', 'Tính năng giữ nguyên như bản 1.4.0. Cài đè lên bản cũ, dữ liệu không đổi.']]],
 };
