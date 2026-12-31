@@ -6,20 +6,22 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, tep: QuanLyDeThi-1.4.2-mac-chip-Apple.tar.xz, ban: 1.4.2 }
+          - { may: macos-15-intel, tep: QuanLyDeThi-1.4.2-mac-chip-Intel.tar.xz, ban: 1.4.2 }
+    runs-on: ${{ matrix.may }}
     timeout-minutes: 8
     steps:
       - run: |
-          curl -sSL --fail -o l.dmg https://github.com/${{ github.repository }}/raw/claude/quirky-bohr-f0v88j/tai/QuanLyLopHoc-1.2.1-mac.dmg
-          mkdir ra; hdiutil attach -nobrowse -mountpoint "$PWD/dia" l.dmg >/dev/null; cp -R dia/*.app ra/
+          curl -sSL --fail -o l https://github.com/${{ github.repository }}/raw/claude/quirky-bohr-f0v88j/tai/${{ matrix.tep }}
+          mkdir ra; case "${{ matrix.tep }}" in *.dmg) hdiutil attach -nobrowse -mountpoint "$PWD/dia" l >/dev/null; cp -R dia/*.app ra/;; *) tar xJf l -C ra;; esac
           a=$(ls -d ra/*.app); t=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$a/Contents/Info.plist")
           v=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$a/Contents/Info.plist")
           codesign --verify --deep --strict "$a" && ky=dat || ky=loi
           open "$a"; sleep 15
           pgrep -f "Contents/MacOS/$t" >/dev/null && c=co || c=khong
-          screencapture -x anh.png || true
-          echo "::notice::ban=$v | chip=$(lipo -archs "$a/Contents/MacOS/$t") | chu ky=$ky | dang chay=$c"
-          [ "$c$ky$v" = codat1.2.1 ]
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: mac, path: anh.png }
+          echo "::notice::${{ matrix.tep }} | may=$(uname -m) | ban=$v | chip=$(lipo -archs "$a/Contents/MacOS/$t") | chu ky=$ky | dang chay=$c"
+          [ "$c$ky$v" = codat${{ matrix.ban }} ]
