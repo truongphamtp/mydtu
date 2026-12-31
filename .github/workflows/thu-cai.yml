@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { may: macos-15, tep: QuanLyDeThi-1.4.2-mac-chip-Apple.tar.xz, ban: 1.4.2 }
-          - { may: macos-15-intel, tep: QuanLyDeThi-1.4.2-mac-chip-Intel.tar.xz, ban: 1.4.2 }
+          - { may: macos-15, tep: QuanLyLopHoc-1.3.1-mac.dmg, ban: 1.3.1 }
+          - { may: macos-15-intel, tep: QuanLyLopHoc-1.3.1-mac.dmg, ban: 1.3.1 }
     runs-on: ${{ matrix.may }}
     timeout-minutes: 8
     steps:
