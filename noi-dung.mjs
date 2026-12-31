@@ -3,7 +3,7 @@
 /** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". Nhiều file cho một máy thì viết { 'chip Apple': '…', 'chip Intel': '…' }. */
 export const TAI = {
   'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.3.1.exe', macos: 'tai/QuanLyLopHoc-1.3.1-mac.dmg', android: 'tai/QuanLyLopHoc-1.3.1.apk' },
-  'de-thi': { windows: 'tai/CaiDat-QuanLyDeThi-1.4.1.exe', macos: { 'chip Apple': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Apple.tar.xz', 'chip Intel': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Intel.tar.xz' } },
+  'de-thi': { windows: 'tai/CaiDat-QuanLyDeThi-1.4.2.exe', macos: { 'chip Apple': 'tai/QuanLyDeThi-1.4.2-mac-chip-Apple.tar.xz', 'chip Intel': 'tai/QuanLyDeThi-1.4.2-mac-chip-Intel.tar.xz' } },
 };
 // Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
 export const DANG_KY = 'https://script.google.com/macros/s/AKfycbzcelwgnTzO9J3rvI7ErrBFdPSpoAGSZX9CqkmJqpODh9DSFE5CwNeAg3ESEkVjjCRJ/exec';
@@ -17,7 +17,7 @@ export const APP = {
     tom: 'Lấy lớp từ MyDTU, điểm danh, tính điểm, đưa điểm lên MyDTU, rồi in sổ đầu bài và phiếu kê theo mẫu của trường.',
   },
   'de-thi': {
-    ten: 'Quản lý đề thi', ban: '1.4.1', icon: 'icon-de-thi.png',
+    ten: 'Quản lý đề thi', ban: '1.4.2', icon: 'icon-de-thi.png',
     he: { windows: 'Windows 10 trở lên, 64-bit', macos: 'macOS 11 trở lên. Xem loại chip: menu Apple, About This Mac' },
     tom: 'Lưu câu hỏi theo môn, bốc đề theo dạng và điểm, xuất Word bốn mã đề kèm đáp án.',
   },
@@ -242,8 +242,9 @@ export const BAI = [
     phan: [
       ['Các file nhận được', '<p>Bấm <b>Xuất đề</b> ở phần Đề đã bốc. Trên Windows, đề được lưu mặc định trong thư mục “De thi” của Documents.</p>' + bang(['File', 'Dùng để'], ['Bản tải lên MyDTU', 'Đưa lên hệ thống duyệt đề'], ['Bốn mã đề A, B, C, D', 'In phát cho sinh viên'], ['Đáp án', 'In nộp khảo thí để chấm bài'])],
       ['Bốn mã đề khác nhau ở đâu', '<p>Chỉ phần trắc nghiệm được tráo. Câu hỏi ngắn và tự luận giống nhau ở cả bốn mã. Phương án như “A,B,C đều đúng” luôn nằm cuối để không sai nghĩa khi tráo.</p>'],
-      ['Phiếu làm bài', '<p>Số ô trả lời trắc nghiệm và số khung câu hỏi ngắn đúng bằng số câu của đề. Phiếu nằm trong 3 trang đầu, đề bắt đầu từ trang 4.</p>'],
-      ['Trước khi in', '<ul><li>Mở từng file bằng Word, xem ngắt trang và công thức.</li><li>So đáp án của ít nhất một mã đề với bản in.</li><li>File có ghi tên giảng viên và tên môn trong thuộc tính, người nhận file xem được.</li></ul>'],
+      ['Phiếu làm bài', '<ul><li>Số ô trả lời trắc nghiệm và số khung câu hỏi ngắn đúng bằng số câu của đề.</li><li>Phiếu chiếm đúng 3 trang đầu, dòng chấm để viết lấp đến gần cuối trang 3.</li><li>Đề luôn bắt đầu ở trang 4.</li></ul>'],
+      ['Phần “HẾT” và chữ ký', '<p>Chữ “HẾT”, dòng lưu ý và chữ ký luôn nằm chung một trang. Trang trên không đủ chỗ thì câu hỏi cuối được đem sang trang mới cùng phần này. Với câu tự luận dài, chỉ vài đoạn cuối được đem sang.</p>' + luu('Bạn không cần tự thêm ngắt trang hay dòng trống. Mẫu Word riêng lưu từ bản trước vẫn dùng được, cách dàn trang mới tự áp dụng khi xuất đề.')],
+      ['Trước khi in', '<ul><li>Mở từng file bằng Word, xem công thức, cuối trang 3 và trang cuối.</li><li>So đáp án của ít nhất một mã đề với bản in.</li><li>File có ghi tên giảng viên và tên môn trong thuộc tính, người nhận file xem được.</li></ul>'],
       ['Xem lại đề cũ', '<p>Tab <b>Đề đã xuất</b> lưu lịch sử các đề. Ứng dụng dùng lịch sử này để tính mức trùng, nên đừng xoá các đề gần đây nếu không cần.</p>' + anh('de-da-xuat', 'Mở thư mục chứa đề, xuất lại hoặc xoá từng đề')],
     ],
   },
@@ -290,7 +291,7 @@ export const DONG_NGHIA = [
   ['MyDTU', 'cổng trường', 'hệ thống của trường'], ['Upload Điểm', 'nộp điểm', 'nhập điểm lên hệ thống', 'đẩy điểm'], ['lịch dạy', 'thời khoá biểu', 'lịch học'],
   ['đề cương', 'syllabus', 'chương trình học', 'kế hoạch giảng dạy'], ['ẩn cột', 'thu gọn'], ['kéo thả', 'sắp xếp', 'đổi thứ tự'], ['tín chỉ', 'số TC'],
   ['khối lượng', 'kê giờ', 'giờ chuẩn', 'KL 05', 'KL 06'], ['điểm cộng', 'phát biểu', 'thưởng điểm'], ['trọng số', 'phần trăm', 'tỷ lệ'],
-  ['cài đặt', 'cài', 'setup', 'install'], ['huỷ lớp', 'rút môn', 'nghỉ môn'], ['trùng', 'lặp câu', 'đạo đề'], ['in đề', 'in phát', 'phiếu làm bài'],
+  ['cài đặt', 'cài', 'setup', 'install'], ['huỷ lớp', 'rút môn', 'nghỉ môn'], ['trùng', 'lặp câu', 'đạo đề'], ['in đề', 'in phát', 'phiếu làm bài'], ['chữ ký', 'HẾT', 'ngắt trang', 'dàn trang'],
   ['bảo mật', 'riêng tư', 'mật khẩu', 'mã hoá'], ['Hoàn tác', 'undo', 'bấm nhầm'], ['thay', 'đổi logo', 'sửa logo'],
 ];
 export const TIM_NHIEU = ['lấy lớp từ MyDTU', 'đưa điểm lên MyDTU', 'trộn đề', 'dạy chung', 'sổ đầu bài', 'sao lưu', 'cài trên Mac'];
@@ -315,5 +316,5 @@ export const RIENG = {
 // Điểm mới theo phiên bản, mới nhất ở trên: [phiên bản, [điểm mới…]]
 export const MOI = {
   'lop-hoc': [['1.3.1', ['<a href="blog/lay-tu-mydtu.html">Lấy lớp từ MyDTU</a>: sinh viên, lịch dạy, phòng và đề cương của cả học kỳ (Windows, macOS).', '<a href="blog/dua-diem-mydtu.html">Đưa điểm lên MyDTU</a> cho một hoặc nhiều lớp, có đối chiếu sau khi lưu (Windows, macOS).', 'Địa điểm ngoài các cơ sở của trường được giữ nguyên tên trong sổ đầu bài.']], ['1.2.1', ['Sổ đầu bài lấy từ đề cương cho chọn <a href="blog/lay-tu-de-cuong.html">chỉ ghi chương hoặc ghi nội dung của chương</a>. Mỗi trang sổ in vừa một tờ.', 'Phiếu kê KL 05 cộng sẵn tổng sinh viên, giờ quy định và giờ thực tế ở mỗi bảng.', 'Lớp không dùng điểm cộng thì bảng điểm và file xuất ra không còn cột này.']], ['1.2.0', ['<a href="blog/lay-tu-de-cuong.html">Lấy cột điểm và nội dung sổ đầu bài</a> từ file Word đề cương môn học. Lớp sau cùng môn tự dùng lại.', 'Tự điền tên môn, loại hình và số tín chỉ theo mã lớp. Giờ quy định tính theo tín chỉ.', 'Kéo thả để đổi thứ tự lớp, ẩn hiện cột lớp học bằng Ctrl+B (Mac: ⌘B).', 'Lớp mới mặc định không miễn lần nghỉ nào và chưa chọn cột nhận điểm cộng. Lớp đã tạo giữ nguyên quy định.']], ['1.1.0', ['Có sẵn mẫu sổ đầu bài mới của trường, cột nội dung bài giảng rộng hơn.', 'Phiếu kê khối lượng in vừa một trang A4, giờ quy định tự về 15, 30, 45.', 'Bảng điểm in đậm các cột chính để dễ đọc.']]],
-  'de-thi': [['1.4.1', ['Bộ cài nhẹ hơn. Bản macOS tách riêng cho chip Apple và chip Intel.', 'Tính năng giữ nguyên như bản 1.4.0. Cài đè lên bản cũ, dữ liệu không đổi.']]],
+  'de-thi': [['1.4.2', ['<a href="blog/xuat-de-word.html">Phiếu làm bài</a> lấp đầy đến cuối trang 3, đề luôn bắt đầu ở trang 4.', 'Chữ “HẾT”, lưu ý và chữ ký luôn nằm chung một trang, không còn bị tách rời câu hỏi cuối.', 'Mẫu Word riêng của bạn vẫn dùng được, không phải làm lại.']], ['1.4.1', ['Bộ cài nhẹ hơn. Bản macOS tách riêng cho chip Apple và chip Intel.', 'Tính năng giữ nguyên như bản 1.4.0. Cài đè lên bản cũ, dữ liệu không đổi.']]],
 };
