@@ -20,7 +20,7 @@ Người tải phải nhập email. Email được lưu vào một Google Sheet 
 4. Bấm **Triển khai**, cấp quyền khi Google hỏi, rồi chép địa chỉ kết thúc bằng `/exec`.
 5. Dán địa chỉ đó vào `DANG_KY` trong `noi-dung.mjs`, chạy `node tao-trang.mjs`.
 
-**Báo bản mới:** mở Google Sheet, vào menu **Báo bản mới**, chọn ứng dụng, nhập số phiên bản và điểm mới. Gmail thường gửi được khoảng 100 thư mỗi ngày; nếu còn người chưa nhận, hôm sau chạy lại với cùng số phiên bản.
+**Báo bản mới:** mở Google Sheet, vào menu **Báo bản mới**, chọn ứng dụng, nhập số phiên bản và điểm mới, mỗi ý cách nhau bằng dấu chấm phẩy. Gmail thường gửi được khoảng 100 thư mỗi ngày; nếu còn người chưa nhận, hôm sau chạy lại với cùng số phiên bản.
 
 Bộ cài nằm trong kho công khai, nên bước nhập email chỉ áp dụng khi tải từ trang web.
 
