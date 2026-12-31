@@ -231,7 +231,7 @@ export const BAI = [
     tom: 'Chọn cấu trúc, điền thông tin, bốc câu và đổi câu chưa ưng.', anh: 'de-tao-de', tiep: ['xuat-de-word', 'dang-cau-hoi'],
     phan: [
       ['Chọn cấu trúc đề', '<p>Ở tab <b>Tạo đề</b>, nhập số câu cho từng dạng và điểm cho cả phần. Ứng dụng tự chia điểm mỗi câu. Dòng trên cùng cho biết tổng số câu và tổng điểm.</p>' + bang(['Phần', 'Số câu', 'Điểm cả phần', 'Mỗi câu'], ['Trắc nghiệm', '10', '3', '0,3'], ['Câu hỏi ngắn', '3', '3', '1'], ['Tự luận', '1', '4', '4']) + anh('de-tao-de', 'Cấu trúc đề bên trái, thông tin in trên đề bên phải')],
-      ['Điền thông tin in trên đề', '<p>Gồm trường, khoa, bộ môn, tên môn, khối lớp, học kỳ, thời gian làm bài, có dùng tài liệu hay không, trưởng bộ môn và giảng viên ra đề. Chọn <b>ĐƯỢC</b> dùng tài liệu thì hiện thêm ô để ghi tên tài liệu, in trong dòng lưu ý cuối đề. <b>Lần ra đề trong kỳ</b> ghép với A, B, C, D thành mã đề, ví dụ 1A.</p>'],
+      ['Điền thông tin in trên đề', '<p>Gồm trường, khoa, bộ môn, tên môn, khối lớp, học kỳ, thời gian làm bài, có dùng tài liệu hay không, trưởng bộ môn và giảng viên ra đề. Chọn <b>ĐƯỢC</b> dùng tài liệu thì hiện thêm ô <b>Tài liệu được sử dụng</b>, ví dụ “giáo trình, 01 tờ A4 viết tay”. Nội dung này in trong dòng lưu ý cuối đề. <b>Lần ra đề trong kỳ</b> ghép với A, B, C, D thành mã đề, ví dụ 1A.</p>'],
       ['Bốc câu và xem lại', buoc('Bấm <b>Bốc câu hỏi</b>.', 'Đọc lại đề ở phần <b>Đề đã bốc</b>.', 'Câu nào chưa ưng thì bấm <b>Đổi câu</b> bên cạnh câu đó.') + anh('de-da-boc', 'Mỗi câu ghi mã dạng và số lần đã ra đề')],
       ['Khi có cảnh báo trùng đề', '<p>Ứng dụng so đề mới với từng đề trong 3 đề gần nhất của môn. Nếu trùng quá 30%, bạn sẽ thấy cảnh báo. Đổi bớt câu đã dùng, hoặc thêm câu mới vào ngân hàng.</p>'],
     ],
