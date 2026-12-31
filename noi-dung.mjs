@@ -2,17 +2,17 @@
 
 /** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". Nhiều file cho một máy thì viết { 'chip Apple': '…', 'chip Intel': '…' }. */
 export const TAI = {
-  'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.2.0.exe', macos: 'tai/QuanLyLopHoc-1.2.0-mac.dmg', android: 'tai/QuanLyLopHoc-1.2.0.apk' },
+  'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.2.1.exe', macos: 'tai/QuanLyLopHoc-1.2.1-mac.dmg', android: 'tai/QuanLyLopHoc-1.2.1.apk' },
   'de-thi': { windows: 'tai/CaiDat-QuanLyDeThi-1.4.1.exe', macos: { 'chip Apple': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Apple.tar.xz', 'chip Intel': 'https://github.com/truongphamtp/mydtu/releases/download/de-thi-1.4.1/QuanLyDeThi-1.4.1-mac-chip-Intel.tar.xz' } },
 };
 // Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
 export const DANG_KY = 'https://script.google.com/macros/s/AKfycbzcelwgnTzO9J3rvI7ErrBFdPSpoAGSZX9CqkmJqpODh9DSFE5CwNeAg3ESEkVjjCRJ/exec';
 export const LIEN_HE = 'https://github.com/truongphamtp/quan-ly-lop-hoc-web/issues';
-export const NGAY = '30/12/2026';
+export const NGAY = '31/12/2026';
 
 export const APP = {
   'lop-hoc': {
-    ten: 'Quản lý lớp học', ban: '1.2.0', icon: 'icon-lop-hoc.svg',
+    ten: 'Quản lý lớp học', ban: '1.2.1', icon: 'icon-lop-hoc.svg',
     he: { windows: 'Windows 10, 11', macos: 'macOS 11 trở lên', android: 'Điện thoại và máy tính bảng' },
     tom: 'Điểm danh, tính điểm, chia nhóm, rồi xuất điểm, sổ đầu bài và phiếu kê khối lượng theo mẫu của trường.',
   },
@@ -68,8 +68,9 @@ export const BAI = [
     phan: [
       ['Cần chuẩn bị', '<p>File Word của đề cương môn học, dạng .doc hoặc .docx, có phần cơ cấu đánh giá và chương trình học.</p>'],
       ['Khi tạo lớp mới', '<p>Trong hộp <b>Tạo lớp mới</b>, kéo đề cương vào khung thứ hai. Cột điểm được thêm ngay bên dưới, nội dung các buổi được điền khi bạn bấm <b>Tạo lớp</b>.</p>'],
-      ['Với lớp đã có', buoc('Mở tab <b>Sổ đầu bài</b> và bấm <b>Điền theo đề cương…</b>, hoặc vào <b>Quy định &amp; cài đặt</b> và bấm <b>Chọn đề cương…</b>', 'Chọn file đề cương.', 'Ở phần <b>Cột điểm</b>, bỏ dấu những cột không cần và sửa tên, trọng số nếu muốn.', 'Ở phần <b>Nội dung sổ đầu bài</b>, xem trước nội dung của từng buổi.', 'Bấm <b>Điền vào lớp</b>. Chưa ưng thì bấm <b>Hoàn tác</b>.') + anh('lop-de-cuong', 'Xem trước cột điểm và nội dung trước khi điền')],
-      ['Ứng dụng giữ lại những gì', '<ul><li>Điểm đã nhập còn nguyên. Cột lớp đã có chỉ đổi trọng số.</li><li>Buổi đã có nội dung không bị thay, trừ khi bạn chọn <b>Ghi đè</b>.</li><li>Điểm thi cuối kỳ do trường nhập nên không được chọn sẵn.</li></ul>' + luu('Lịch của lớp dài hay ngắn hơn đề cương thì nội dung được chia lại cho vừa số buổi. Hãy đọc lại trước khi in sổ.')],
+      ['Với lớp đã có', buoc('Mở tab <b>Sổ đầu bài</b> và bấm <b>Điền theo đề cương…</b>, hoặc vào <b>Quy định &amp; cài đặt</b> và bấm <b>Chọn đề cương…</b>', 'Chọn file đề cương.', 'Ở phần <b>Cột điểm</b>, bỏ dấu những cột không cần và sửa tên, trọng số nếu muốn.', 'Ở phần <b>Nội dung sổ đầu bài</b>, chọn <b>Cách ghi</b> rồi xem trước từng buổi.', 'Bấm <b>Điền vào lớp</b>. Chưa ưng thì bấm <b>Hoàn tác</b>.') + anh('lop-de-cuong', 'Xem trước cột điểm và nội dung trước khi điền')],
+      ['Chỉ ghi chương hay ghi nội dung', '<ul><li><b>Chỉ ghi chương</b>: sổ ghi Chương 1, Chương 2… Đây là lựa chọn ban đầu, luôn vừa ô khi in.</li><li><b>Ghi nội dung của chương</b>: sổ ghi tên nội dung. Buổi nào dài quá ô thì chỉ ghi số chương.</li></ul><p>Sau khi điền, bạn đổi lại được ngay ở tab <b>Sổ đầu bài</b>. Buổi bạn tự viết không bị thay.</p>' + anh('lop-noi-dung-chuong', 'Chọn cách ghi và xem trước nội dung từng buổi')],
+      ['Ứng dụng giữ lại những gì', '<ul><li>Điểm đã nhập còn nguyên. Cột lớp đã có chỉ đổi trọng số.</li><li>Buổi bạn đã tự viết nội dung không bị thay, trừ khi bạn chọn <b>Ghi đè</b>.</li><li>Điểm thi cuối kỳ do trường nhập nên không được chọn sẵn.</li></ul>' + luu('Lịch của lớp dài hay ngắn hơn đề cương thì nội dung được chia lại cho vừa số buổi. Hãy đọc lại trước khi in sổ.')],
       ['Lớp sau cùng môn', '<p>Lớp tạo sau có cùng môn và loại hình tự lấy lại đề cương này, bạn không phải chọn file nữa. Nếu đang có nhiều lớp cùng môn, bạn điền được cho các lớp đó trong một lần.</p>'],
     ],
   },
@@ -283,6 +284,6 @@ export const RIENG = {
 
 // Điểm mới theo phiên bản, mới nhất ở trên: [phiên bản, [điểm mới…]]
 export const MOI = {
-  'lop-hoc': [['1.2.0', ['<a href="blog/lay-tu-de-cuong.html">Lấy cột điểm và nội dung sổ đầu bài</a> từ file Word đề cương môn học. Lớp sau cùng môn tự dùng lại.', 'Tự điền tên môn, loại hình và số tín chỉ theo mã lớp. Giờ quy định tính theo tín chỉ.', 'Kéo thả để đổi thứ tự lớp, ẩn hiện cột lớp học bằng Ctrl+B (Mac: ⌘B).', 'Lớp mới mặc định không miễn lần nghỉ nào và chưa chọn cột nhận điểm cộng. Lớp đã tạo giữ nguyên quy định.']], ['1.1.0', ['Có sẵn mẫu sổ đầu bài mới của trường, cột nội dung bài giảng rộng hơn.', 'Phiếu kê khối lượng in vừa một trang A4, giờ quy định tự về 15, 30, 45.', 'Bảng điểm in đậm các cột chính để dễ đọc.']]],
+  'lop-hoc': [['1.2.1', ['Sổ đầu bài lấy từ đề cương cho chọn <a href="blog/lay-tu-de-cuong.html">chỉ ghi chương hoặc ghi nội dung của chương</a>. Mỗi trang sổ in vừa một tờ.', 'Phiếu kê KL 05 cộng sẵn tổng sinh viên, giờ quy định và giờ thực tế ở mỗi bảng.', 'Lớp không dùng điểm cộng thì bảng điểm và file xuất ra không còn cột này.']], ['1.2.0', ['<a href="blog/lay-tu-de-cuong.html">Lấy cột điểm và nội dung sổ đầu bài</a> từ file Word đề cương môn học. Lớp sau cùng môn tự dùng lại.', 'Tự điền tên môn, loại hình và số tín chỉ theo mã lớp. Giờ quy định tính theo tín chỉ.', 'Kéo thả để đổi thứ tự lớp, ẩn hiện cột lớp học bằng Ctrl+B (Mac: ⌘B).', 'Lớp mới mặc định không miễn lần nghỉ nào và chưa chọn cột nhận điểm cộng. Lớp đã tạo giữ nguyên quy định.']], ['1.1.0', ['Có sẵn mẫu sổ đầu bài mới của trường, cột nội dung bài giảng rộng hơn.', 'Phiếu kê khối lượng in vừa một trang A4, giờ quy định tự về 15, 30, 45.', 'Bảng điểm in đậm các cột chính để dễ đọc.']]],
   'de-thi': [['1.4.1', ['Bộ cài nhẹ hơn. Bản macOS tách riêng cho chip Apple và chip Intel.', 'Tính năng giữ nguyên như bản 1.4.0. Cài đè lên bản cũ, dữ liệu không đổi.']]],
 };
