@@ -2,19 +2,19 @@
 
 /** Dán đường tải vào giữa hai dấu nháy. Để trống thì trang ghi "Chưa mở tải". Nhiều file cho một máy thì viết { 'chip Apple': '…', 'chip Intel': '…' }. */
 export const TAI = {
-  'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.3.1.exe', macos: 'tai/QuanLyLopHoc-1.3.1-mac.dmg', android: 'tai/QuanLyLopHoc-1.3.1.apk' },
+  'lop-hoc': { windows: 'tai/CaiDat-QuanLyLopHoc-1.5.2.exe', macos: 'tai/QuanLyLopHoc-1.5.2-mac.dmg', android: 'tai/QuanLyLopHoc-1.5.2.apk' },
   'de-thi': { windows: 'tai/CaiDat-QuanLyDeThi-1.4.2.exe', macos: { 'chip Apple': 'tai/QuanLyDeThi-1.4.2-mac-chip-Apple.tar.xz', 'chip Intel': 'tai/QuanLyDeThi-1.4.2-mac-chip-Intel.tar.xz' } },
 };
 // Địa chỉ nhận email (kết thúc bằng /exec), lấy theo README mục "Bật tải về". Để trống thì các nút tải chưa mở.
 export const DANG_KY = 'https://script.google.com/macros/s/AKfycbzcelwgnTzO9J3rvI7ErrBFdPSpoAGSZX9CqkmJqpODh9DSFE5CwNeAg3ESEkVjjCRJ/exec';
 export const LIEN_HE = 'https://github.com/truongphamtp/quan-ly-lop-hoc-web/issues';
-export const NGAY = '31/12/2026';
+export const NGAY = '01/01/2027';
 
 export const APP = {
   'lop-hoc': {
-    ten: 'Quản lý lớp học', ban: '1.3.1', icon: 'icon-lop-hoc.svg',
+    ten: 'Quản lý lớp học', ban: '1.5.2', icon: 'icon-lop-hoc.svg',
     he: { windows: 'Windows 10, 11', macos: 'macOS 11 trở lên', android: 'Điện thoại và máy tính bảng' },
-    tom: 'Lấy lớp từ MyDTU, điểm danh, tính điểm, đưa điểm lên MyDTU, rồi in sổ đầu bài và phiếu kê theo mẫu của trường.',
+    tom: 'Lấy lớp từ MyDTU, điểm danh, tính điểm, gửi email cho sinh viên, đưa điểm và đề cương lên MyDTU, in sổ đầu bài và phiếu kê.',
   },
   'de-thi': {
     ten: 'Quản lý đề thi', ban: '1.4.2', icon: 'icon-de-thi.png',
@@ -30,9 +30,10 @@ export const TINH_NANG = {
     ['Điểm danh chỉ cần bấm người vắng', 'Mọi người mặc định có mặt. Bấm Muộn, Vắng hoặc Có phép cho vài người còn lại, cộng điểm phát biểu ngay trên cùng dòng.', 'lop-diem-danh', 'Màn hình điểm danh một buổi học', 'diem-danh'],
     ['Bảng điểm tự tính theo quy định của bạn', 'Mỗi lớp có cột điểm, trọng số và cách trừ chuyên cần riêng. Gõ điểm trực tiếp hoặc dán cả cột từ Excel, bấm vào tên để xem cách tính.', 'lop-bang-diem', 'Bảng điểm với điểm cộng và cột chấm theo nhóm', 'bang-diem'],
     ['Chia nhóm một lần, dùng cả kỳ', 'Chia ngẫu nhiên, dán danh sách từ Excel hoặc chọn tay. Chấm một điểm cho cả nhóm, rồi chỉnh phần trăm hưởng của từng người.', 'lop-nhom', 'Các nhóm với đề tài và nhóm trưởng', 'chia-nhom'],
+    ['Gửi email cho từng sinh viên', 'Gửi cho cả lớp, từng nhóm, nhóm trưởng hoặc người vắng. Mỗi người nhận một thư riêng từ Gmail của bạn, tự điền chuyên cần và bảng điểm của người đó.', 'lop-xem-thu', 'Xem trước thư tổng kết cuối môn của từng người', 'gui-email'],
     ['Đưa điểm lên MyDTU cho nhiều lớp', 'Chọn cột điểm của một hoặc nhiều lớp. Ứng dụng kiểm tra và gắn sẵn điểm vào trang nhập điểm, bạn tự bấm Upload Điểm và gõ mật khẩu. Lưu xong, ứng dụng đọc lại để đối chiếu.', 'lop-dua-diem', 'Các cột điểm đã kiểm tra, sẵn sàng đưa lên', 'dua-diem-mydtu'],
     ['Sổ đầu bài điền sẵn từ dữ liệu điểm danh', 'Ngày, giờ và số sinh viên có mặt lấy từ các buổi đã điểm danh. Phòng, địa điểm và nội dung có sẵn nếu lớp lấy từ MyDTU.', 'lop-so-dau-bai', 'Bảng nhập liệu cho sổ đầu bài', 'so-dau-bai'],
-    ['Lấy cột điểm và nội dung từ đề cương', 'Đề cương đọc từ MyDTU hoặc file Word. Ứng dụng nhận ra cơ cấu điểm và chia nội dung cho từng buổi theo lịch dạy, bạn xem trước rồi mới điền.', 'lop-de-cuong', 'Xem trước nội dung lấy từ đề cương', 'lay-tu-de-cuong'],
+    ['Lấy cột điểm và nội dung từ đề cương', 'Đề cương đọc từ MyDTU hoặc file Word. Ứng dụng nhận ra cơ cấu điểm và chia nội dung cho từng buổi theo lịch dạy, bạn xem trước rồi mới điền. File Word đó đưa tiếp được lên MyDTU.', 'lop-de-cuong', 'Xem trước nội dung lấy từ đề cương', 'lay-tu-de-cuong'],
     ['Phiếu kê khối lượng KL 05 và KL 06', 'Mỗi học kỳ một phiếu, mỗi lớp một dòng, mỗi phiếu in vừa một trang A4.', 'lop-phieu-ke', 'Phiếu kê khối lượng của học kỳ', 'phieu-ke-khoi-luong'],
   ],
   'de-thi': [
@@ -59,8 +60,9 @@ export const BAI = [
       ['Cần chuẩn bị', '<p>Máy tính Windows hoặc macOS có Internet và tài khoản MyDTU của bạn. Bản Android chưa có tính năng này: bạn lấy lớp trên máy tính, rồi chuyển sang điện thoại <a href="dung-tren-android.html">qua Google Drive hoặc file sao lưu</a>.</p>'],
       ['Lấy lớp của một học kỳ', buoc('Bấm <b>Lấy từ MyDTU…</b> ở cuối cột bên trái.', 'Đăng nhập trong cửa sổ MyDTU vừa mở. Ứng dụng tự tìm các lớp của học kỳ đang chọn.', 'Kiểm tra <b>Học kỳ</b> và <b>Năm học</b>. Đổi học kỳ thì bấm <b>Tìm lớp</b>.', 'Đánh dấu các lớp cần lấy và bấm <b>Lấy dữ liệu</b>. Trong lúc ứng dụng đọc, đừng bấm trong cửa sổ MyDTU.') + anh('lop-lay-mydtu-1', 'Lớp trên MyDTU, ghi rõ lớp mới và lớp đã có')],
       ['Xem lại rồi nhận', buoc('Đọc dòng dưới tên mỗi lớp: số sinh viên, số buổi, số buổi đã biết phòng và đề cương.', 'Bỏ dấu lớp chưa muốn nhận.', 'Bấm <b>Nhận vào ứng dụng</b>. Chưa bấm nút này thì các lớp trong ứng dụng chưa thay đổi.') + anh('lop-lay-mydtu', 'Lớp đã có chỉ ghi phần thay đổi')],
-      ['Ứng dụng lấy những gì', bang(['Dữ liệu', 'Dùng để'], ['Danh sách sinh viên', 'Tạo lớp hoặc cập nhật người vào, người huỷ lớp'], ['Ngày và giờ học', 'Tạo các buổi điểm danh'], ['Phòng và cơ sở', 'Điền sẵn sổ đầu bài'], ['Đề cương môn học', 'Tạo cột điểm cho lớp mới và nội dung từng buổi']) + '<p>Lớp chưa có đề cương trên MyDTU thì ứng dụng dùng đề cương của lớp cùng môn, nếu có.</p>'],
-      ['Lấy lại giữa kỳ có mất dữ liệu không', '<p>Không. Điểm danh, điểm và địa điểm bạn tự nhập được giữ nguyên. Với lớp đã có, ứng dụng không tự đổi cột điểm. Sinh viên không còn trong danh sách được ghi là huỷ lớp và vẫn khôi phục được.</p>' + luu('Dòng chữ đỏ báo quá nửa sinh viên không khớp thường là do nhầm lớp hoặc nhầm học kỳ. Hãy kiểm tra trước khi chọn.')],
+      ['Ứng dụng lấy những gì', bang(['Dữ liệu', 'Dùng để'], ['Danh sách sinh viên', 'Tạo lớp hoặc cập nhật người vào, người huỷ lớp'], ['Ngày và giờ học', 'Tạo các buổi điểm danh'], ['Phòng và cơ sở', 'Điền sẵn sổ đầu bài'], ['Đề cương môn học', 'Tạo cột điểm cho lớp mới và nội dung từng buổi']) + '<p>Lớp chưa có đề cương trên MyDTU thì ứng dụng dùng đề cương của lớp cùng môn, nếu có. Bạn cũng có thể <a href="dua-de-cuong-mydtu.html">đưa đề cương lên MyDTU</a> từ file Word.</p>'],
+      ['Phòng học và lịch khác nhau', '<p>Ứng dụng đọc phòng của từng buổi trên Lịch dạy. Dòng chữ đỏ dưới tên lớp báo buổi chưa rõ phòng, lệch giờ, hoặc chỉ có ở một trong hai trang. Hãy đối chiếu các buổi đó với lịch của trường.</p>'],
+      ['Lấy lại giữa kỳ có mất dữ liệu không', '<p>Không. Điểm danh và điểm được giữ nguyên. Phòng bạn tự nhập khác với MyDTU chỉ bị thay khi bạn đánh dấu <b>Thay … chỗ bạn tự nhập</b>. Với lớp đã có, ứng dụng không tự đổi cột điểm. Sinh viên không còn trong danh sách được ghi là huỷ lớp và vẫn khôi phục được.</p>' + luu('Dòng chữ đỏ báo quá nửa sinh viên không khớp thường là do nhầm lớp hoặc nhầm học kỳ. Hãy kiểm tra trước khi chọn.')],
       ['Khi ứng dụng không đọc được một lớp', '<ul><li>Mở trang Điểm danh của lớp đó trong cửa sổ MyDTU, rồi bấm <b>Lấy lớp đang mở trên MyDTU</b>.</li><li>Hoặc tự bấm tải file trong cửa sổ MyDTU. Khi hộp này đang mở, ứng dụng tự nhận file danh sách, đề cương Word và file nhập điểm.</li><li>Vẫn chưa được thì <a href="tao-lop-dau-tien.html">tạo lớp từ file danh sách</a>.</li></ul>'],
       ['Mật khẩu MyDTU có an toàn không', '<p>Bạn gõ mật khẩu trên trang của trường. Ứng dụng không đọc và không lưu mật khẩu. Ở bước lấy lớp, ứng dụng chỉ xem và tải, không ghi gì lên MyDTU.</p>' + luu('Phiên đăng nhập có thể còn lại trên máy như ở trình duyệt. Dùng máy chung thì hãy đăng xuất MyDTU trước khi đóng.')],
     ],
@@ -78,14 +80,15 @@ export const BAI = [
   },
   {
     ma: 'lay-tu-de-cuong', app: 'lop-hoc', nhom: 'Bắt đầu', ten: 'Điền cột điểm và sổ đầu bài từ đề cương môn học',
-    tom: 'Ứng dụng đọc cơ cấu điểm và chia nội dung theo lịch dạy, từ MyDTU hoặc file Word.', anh: 'lop-de-cuong', tiep: ['tao-lop-dau-tien', 'so-dau-bai'],
+    tom: 'Ứng dụng đọc cơ cấu điểm và chia nội dung theo lịch dạy, từ MyDTU hoặc file Word.', anh: 'lop-de-cuong', tiep: ['dua-de-cuong-mydtu', 'so-dau-bai'],
     phan: [
       ['Lớp lấy từ MyDTU', '<p>Khi bạn <a href="lay-tu-mydtu.html">lấy lớp từ MyDTU</a>, ứng dụng đọc luôn đề cương trên trang của lớp. Lớp mới có sẵn cột điểm và nội dung các buổi. Lớp đã có thì chỉ điền các buổi còn trống, cột điểm giữ nguyên.</p>'],
-      ['Dùng file Word', '<p>Cần file đề cương dạng .doc hoặc .docx, có phần cơ cấu đánh giá và chương trình học.</p>'],
+      ['Dùng file Word', '<p>Lớp chưa có đề cương sẽ hiện dòng nhắc màu vàng kèm nút <b>Chọn đề cương…</b> Cần file đề cương dạng .doc hoặc .docx, có phần cơ cấu đánh giá và chương trình học.</p>'],
       ['Khi tạo lớp mới', '<p>Trong hộp <b>Tạo lớp mới</b>, kéo đề cương vào khung thứ hai. Cột điểm được thêm ngay bên dưới, nội dung các buổi được điền khi bạn bấm <b>Tạo lớp</b>.</p>'],
       ['Với lớp đã có', buoc('Mở tab <b>Sổ đầu bài</b> và bấm <b>Điền theo đề cương…</b>, hoặc vào <b>Quy định &amp; cài đặt</b> và bấm <b>Chọn đề cương…</b>', 'Chọn file đề cương.', 'Ở phần <b>Cột điểm</b>, bỏ dấu những cột không cần và sửa tên, trọng số nếu muốn.', 'Ở phần <b>Nội dung sổ đầu bài</b>, chọn <b>Cách ghi</b> rồi xem trước từng buổi.', 'Bấm <b>Điền vào lớp</b>. Chưa ưng thì bấm <b>Hoàn tác</b>.') + anh('lop-de-cuong', 'Xem trước cột điểm và nội dung trước khi điền')],
       ['Chỉ ghi chương hay ghi nội dung', '<ul><li><b>Chỉ ghi chương</b>: sổ ghi Chương 1, Chương 2… Đây là lựa chọn ban đầu, luôn vừa ô khi in.</li><li><b>Ghi nội dung của chương</b>: sổ ghi tên nội dung. Buổi nào dài quá ô thì chỉ ghi số chương.</li></ul><p>Sau khi điền, bạn đổi lại được ngay ở tab <b>Sổ đầu bài</b>. Buổi bạn tự viết không bị thay.</p>' + anh('lop-noi-dung-chuong', 'Chọn cách ghi và xem trước nội dung từng buổi')],
       ['Ứng dụng giữ lại những gì', '<ul><li>Điểm đã nhập còn nguyên. Cột lớp đã có chỉ đổi trọng số.</li><li>Buổi bạn đã tự viết nội dung không bị thay, trừ khi bạn chọn <b>Ghi đè</b>.</li><li>Điểm thi cuối kỳ do trường nhập nên không được chọn sẵn.</li></ul>' + luu('Lịch của lớp dài hay ngắn hơn đề cương thì nội dung được chia lại cho vừa số buổi. Hãy đọc lại trước khi in sổ.')],
+      ['Đưa tiếp lên MyDTU', '<p>Trên Windows và macOS, giữ dấu ở <b>Đưa luôn đề cương này lên MyDTU</b> để dùng tiếp file vừa chọn. Chỉ muốn điền vào lớp thì bỏ dấu này. Xem <a href="dua-de-cuong-mydtu.html">cách đưa đề cương lên MyDTU</a>.</p>'],
       ['Lớp sau cùng môn', '<p>Lớp tạo sau có cùng môn và loại hình tự lấy lại đề cương này, bạn không phải chọn file nữa. Nếu đang có nhiều lớp cùng môn, bạn điền được cho các lớp đó trong một lần.</p>'],
     ],
   },
@@ -123,12 +126,37 @@ export const BAI = [
   },
   {
     ma: 'chia-nhom', app: 'lop-hoc', nhom: 'Điểm', ten: 'Chia nhóm và chấm điểm theo nhóm',
-    tom: 'Chấm một lần cho cả nhóm, vẫn phân biệt được mức đóng góp của từng người.', anh: 'lop-nhom', tiep: ['bang-diem', 'diem-danh'],
+    tom: 'Chấm một lần cho cả nhóm, vẫn phân biệt được mức đóng góp của từng người.', anh: 'lop-nhom', tiep: ['gui-email', 'bang-diem'],
     phan: [
-      ['Ba cách chia nhóm', '<ul><li><b>Chia ngẫu nhiên…</b> theo số nhóm hoặc số người mỗi nhóm. Có thể chỉ chia những người chưa có nhóm.</li><li><b>Dán từ Excel…</b> với ba cột: mã sinh viên, nhóm, đề tài.</li><li><b>Chọn tay:</b> đánh dấu sinh viên rồi bấm <b>Chuyển vào đây</b> ở nhóm muốn thêm.</li></ul>' + anh('lop-nhom', 'Ngôi sao đánh dấu nhóm trưởng')],
-      ['Chấm điểm cả nhóm', buoc('Ở tab <b>Nhóm</b>, bấm <b>Chấm điểm nhóm</b>. Bảng điểm mở ở chế độ <b>Theo nhóm</b>.', 'Đánh dấu cột nào chấm theo nhóm, ví dụ “Đồ án nhóm”.', 'Nhập một điểm cho mỗi nhóm.') + anh('lop-diem-nhom', 'Bảng điểm ở chế độ Theo nhóm')],
+      ['Ba cách chia nhóm', '<p>Mở tab <b>Nhóm &amp; Email</b>, phần <b>Nhóm</b>.</p><ul><li><b>Chia ngẫu nhiên…</b> theo số nhóm hoặc số người mỗi nhóm. Có thể chỉ chia những người chưa có nhóm.</li><li><b>Dán từ Excel…</b> với năm cột theo thứ tự dưới đây. Chỉ hai cột đầu là bắt buộc.</li><li><b>Chọn tay:</b> đánh dấu sinh viên rồi bấm <b>Chuyển vào đây</b> ở nhóm muốn thêm.</li></ul>' + anh('lop-nhom', 'Ngôi sao đánh dấu nhóm trưởng')],
+      ['Năm cột khi dán từ Excel', bang(['Cột', 'Ghi gì'], ['1. Sinh viên', 'Mã sinh viên hoặc họ tên'], ['2. Nhóm', 'Tên hoặc số nhóm'], ['3. Email', 'Email của sinh viên, dùng để <a href="gui-email.html">gửi thư</a>'], ['4. Đề tài', 'Đề tài của nhóm'], ['5. Nhóm trưởng', 'Điền X cho nhóm trưởng']) + '<p>Ứng dụng báo số người, số nhóm và những dòng bị bỏ qua trước khi bạn bấm <b>Xếp nhóm</b>.</p>'],
+      ['Chấm điểm cả nhóm', buoc('Ở tab <b>Nhóm &amp; Email</b>, bấm <b>Chấm điểm nhóm</b>. Bảng điểm mở ở chế độ <b>Theo nhóm</b>.', 'Đánh dấu cột nào chấm theo nhóm, ví dụ “Đồ án nhóm”.', 'Nhập một điểm cho mỗi nhóm.') + anh('lop-diem-nhom', 'Bảng điểm ở chế độ Theo nhóm')],
       ['Điều chỉnh cho từng người', '<p>Chuyển về <b>Theo sinh viên</b>, sửa cột <b>% điểm nhóm</b>. Điểm cá nhân bằng phần trăm này nhân điểm nhóm, từ 0 đến 200% và không vượt điểm tối đa của cột.</p>' + bang(['Điểm nhóm', '% điểm nhóm', 'Điểm cá nhân'], ['8', '100', '8'], ['8', '75', '6'], ['8', '110', '8,8']) + '<p>Bạn cũng có thể nhập thẳng điểm riêng cho một người. Xoá ô đó thì người này lại theo điểm nhóm.</p>'],
       ['Dùng nhóm khi điểm danh', '<p>Tab <b>Điểm danh</b> lọc được theo nhóm và cộng điểm cho cả nhóm sau khi thuyết trình.</p>'],
+    ],
+  },
+  {
+    ma: 'gui-email', app: 'lop-hoc', nhom: 'Liên lạc', ten: 'Gửi email cho sinh viên từ Gmail của bạn',
+    tom: 'Nhắc nộp bài, cảnh báo vắng, báo kết quả cuối môn. Mỗi người nhận một thư riêng.', anh: 'lop-email', tiep: ['chia-nhom', 'diem-danh'],
+    phan: [
+      ['Nhập email của sinh viên', '<p>Mở tab <b>Nhóm &amp; Email</b>, chọn <b>Email</b>. Gõ thẳng vào từng ô, hoặc dán cả danh sách:</p>' + buoc('Bấm <b>Dán email từ Excel…</b>', 'Chép các cột có email và mã sinh viên (hoặc họ tên) từ Excel hay Google Trang tính, thứ tự cột tuỳ ý.', 'Dán vào ô, xem số người nhận ra, rồi bấm <b>Lưu</b>.') + '<p>Ứng dụng đánh dấu người chưa có email, email sai dạng, có thể gõ nhầm hoặc trùng nhau.</p>'],
+      ['Chọn người nhận', '<ul><li><b>Cả lớp</b> hoặc từng nhóm. Chọn <b>Chỉ nhóm trưởng</b> nếu chỉ cần nhắc đại diện.</li><li><b>Vắng buổi gần nhất</b>: người nghỉ buổi vừa điểm danh, kể cả có phép.</li><li><b>Sắp quá số buổi vắng</b>: theo mức cảnh báo trong <b>Quy định &amp; cài đặt</b>.</li><li>Hoặc đánh dấu từng người trong danh sách.</li></ul>' + anh('lop-email', 'Chọn nhanh hai nhóm, danh sách đánh dấu theo')],
+      ['Soạn thư', buoc('Bấm <b>Soạn thư cho … người…</b>', 'Chọn <b>Mẫu thư</b> hoặc tự viết. Có mẫu thông báo chung, nhắc nộp bài, nhắc nhóm trưởng, tổng kết cuối môn và cảnh báo vắng.', 'Thay hết các chỗ ghi <b>[điền …]</b>, ví dụ hạn nộp bài.', 'Đặt con trỏ vào chỗ cần, rồi bấm nút ở hàng <b>Chèn</b> để tự điền tên, lớp, nhóm, ngày vắng hoặc điểm của từng người.', 'Cần gửi kèm tài liệu thì bấm <b>Đính kèm file…</b>, tổng cộng tối đa 15 MB.') + anh('lop-soan-thu', 'Mẫu Tổng kết cuối môn') + '<p>Thư hay dùng thì bấm <b>Lưu thành mẫu</b>. Mẫu này chỉ nằm trên máy bạn.</p>'],
+      ['Xem trước và gửi', buoc('Bấm <b>Xem trước</b> và chuyển qua vài thư để kiểm tra. Khung vàng ghi người còn thiếu dữ liệu.', 'Bấm <b>Gửi thử cho tôi</b> để nhận một thư mẫu trong hộp thư của bạn.', 'Bấm <b>Gửi</b> và giữ ứng dụng mở cho đến khi xong.') + anh('lop-xem-thu', 'Mỗi người chỉ thấy kết quả của mình') + luu('Thư đã gửi thì không thu hồi được. Hãy đọc kỹ thư có điểm trước khi gửi.')],
+      ['Cho phép gửi thư lần đầu', '<p>Ứng dụng cần đăng nhập Google và được phép gửi thư từ Gmail của bạn. Bạn chỉ làm một lần. Quyền này chỉ cho gửi, ứng dụng không đọc được hộp thư.</p><p>Google có thể hiện trang cảnh báo vì ứng dụng chưa được Google xác minh. Chỉ đi tiếp khi bạn vừa bấm cho phép từ trong ứng dụng cài từ trang này: bấm <b>Nâng cao</b> (Advanced), rồi chọn đi tới ứng dụng.</p>' + luu('Khi chưa được xác minh, Google giới hạn số tài khoản được cấp quyền. Không cấp quyền được thì các tính năng khác vẫn dùng bình thường.')],
+      ['Xem lại thư và gửi tiếp', '<ul><li>Bấm <b>Thư đã gửi</b> để xem nội dung từng người đã nhận.</li><li>Gửi dở vì mất mạng thì bấm <b>Gửi tiếp</b>. Người đã nhận không bị gửi lại.</li><li>Thư ghi <b>Chưa rõ</b> thì xem mục Đã gửi trong Gmail trước khi gửi lại.</li><li>Địa chỉ không tồn tại được Gmail báo về hộp thư của bạn, ứng dụng không biết được.</li></ul><p>Người dạy chung lớp cũng xem được danh sách thư đã gửi.</p>'],
+    ],
+  },
+  {
+    ma: 'dua-de-cuong-mydtu', app: 'lop-hoc', nhom: 'Hồ sơ', ten: 'Đưa đề cương môn học lên MyDTU từ file Word',
+    tom: 'Nhập tỷ lệ điểm, nội dung, CLO, CONT và bài giảng cho các lớp cùng môn.', anh: 'lop-dua-de-cuong', tiep: ['lay-tu-de-cuong', 'lay-tu-mydtu'],
+    phan: [
+      ['Cần chuẩn bị', '<ul><li>Bản Windows hoặc macOS, máy có Internet.</li><li>File Word đề cương của đúng môn và đúng học kỳ. Nội dung được đưa lên nguyên văn.</li><li>MyDTU còn hạn nhập đề cương và đề cương của lớp chưa được duyệt.</li></ul>'],
+      ['Mở phần đưa đề cương', '<ul><li><b>Làm cùng lúc với lớp:</b> bấm <b>Chọn đề cương…</b>, giữ dấu ở <b>Đưa luôn đề cương này lên MyDTU</b>, rồi bấm <b>Điền vào lớp, rồi đưa lên MyDTU</b>.</li><li><b>Chỉ đưa lên MyDTU:</b> vào <b>Quy định &amp; cài đặt</b> và bấm <b>Đưa lên MyDTU…</b> Lớp trên máy không đổi.</li></ul>'],
+      ['Kiểm tra trước khi lưu', buoc('Đăng nhập trong cửa sổ MyDTU vừa mở.', 'Đánh dấu các lớp cùng môn cần nhập.', 'Xem <b>Tỷ lệ điểm</b>, <b>Chuẩn đầu ra (CLO)</b> và <b>Nội dung, đề mục (CONT)</b>. Chỗ nào đọc chưa đúng thì sửa ngay.', 'Bấm <b>Kiểm tra</b>. Ứng dụng xem lớp đang có gì trên MyDTU và ghi những phần sẽ lưu, chưa lưu gì.') + anh('lop-dua-de-cuong', 'Dưới tên lớp ghi rõ những phần sẽ lưu') + '<p>Khung đỏ báo tỷ lệ điểm chưa đúng quy định của MyDTU. Phải sửa xong mới lưu được.</p>'],
+      ['Lưu lên MyDTU', buoc('Đọc lại dòng <b>Sẽ lưu</b> dưới tên từng lớp.', 'Bấm <b>Lưu lên MyDTU</b>.', 'Chờ dòng <b>Đã lưu, đã đối chiếu</b> ở mỗi lớp.') + luu('Khác với đưa điểm, ở đây ứng dụng tự lưu sau khi bạn bấm. Hãy kiểm tra kỹ trước khi bấm.')],
+      ['Ứng dụng không đụng tới những gì', '<ul><li>Đề cương đã được duyệt hoặc đã hết hạn nhập.</li><li>CLO, CONT và bài giảng đã có trên MyDTU. Ứng dụng chỉ thêm phần còn thiếu, không xoá dòng nào.</li><li>Bài giảng của các buổi đã qua, vì MyDTU đã khoá.</li></ul><p>Tỷ lệ điểm và nội dung đề cương cũ được thay bằng bản mới. Bản cũ được giữ lại trên máy, hộp thoại ghi rõ nơi lưu.</p>'],
+      ['Khi lưu chưa xong', '<p>Bấm <b>Kiểm tra</b> để xem phần còn lại rồi lưu tiếp, phần đã lưu không bị nhập hai lần. Ngày nào MyDTU không cho chọn thì ứng dụng ghi rõ để bạn tự nhập.</p>'],
     ],
   },
   {
@@ -184,7 +212,7 @@ export const BAI = [
     ma: 'dung-tren-android', app: 'lop-hoc', nhom: 'Nhiều máy, nhiều người', ten: 'Điểm danh bằng điện thoại Android',
     tom: 'Bố cục riêng cho màn hình nhỏ, dữ liệu khớp với máy tính.', anh: 'and-diem-danh', tiep: ['dung-chung-google-drive', 'diem-danh'],
     phan: [
-      ['Khác gì bản máy tính', '<p>Điện thoại hiện danh sách lớp trước. Chạm vào lớp để mở, chạm <b>‹ Lớp</b> hoặc phím Back để quay lại. Khi điểm danh, mỗi sinh viên là một khối với các nút lớn.</p>' + dt(['and-lop', 'Danh sách lớp'], ['and-diem-danh', 'Điểm danh'], ['and-bang-diem', 'Bảng điểm']) + luu('<b>Lấy từ MyDTU</b> và <b>Đưa điểm lên MyDTU</b> chỉ có trên Windows và macOS. Làm hai việc này trên máy tính, dữ liệu lớp sang điện thoại qua Google Drive.')],
+      ['Khác gì bản máy tính', '<p>Điện thoại hiện danh sách lớp trước. Chạm vào lớp để mở, chạm <b>‹ Lớp</b> hoặc phím Back để quay lại. Khi điểm danh, mỗi sinh viên là một khối với các nút lớn.</p>' + dt(['and-lop', 'Danh sách lớp'], ['and-diem-danh', 'Điểm danh'], ['and-bang-diem', 'Bảng điểm']) + luu('Lấy lớp từ MyDTU, đưa điểm và đưa đề cương lên MyDTU chỉ có trên Windows và macOS. Gửi email cho sinh viên thì làm được trên điện thoại.')],
       ['Lấy lớp từ máy tính sang', '<ul><li><b>Qua Google Drive:</b> đăng nhập cùng tài khoản trên hai máy. Cách này giữ hai bên luôn khớp nhau.</li><li><b>Qua file sao lưu:</b> lưu file <code>.qll</code> trên máy tính, chép sang điện thoại, rồi bấm <b>Mở bản sao lưu…</b> Hai máy sau đó là hai bản riêng.</li></ul>'],
       ['Mẹo khi dùng trên lớp', '<ul><li>Vuốt ngang hàng tab để tới Xuất điểm, Sổ đầu bài và Quy định.</li><li>Bấm <b>Tuỳ chọn</b> để hiện bộ lọc, điểm cộng, phòng và nội dung bài giảng.</li><li>Nhập điểm nhiều cột thì nên làm trên máy tính hoặc máy tính bảng.</li></ul>'],
     ],
@@ -270,8 +298,9 @@ export const BAI = [
 
 export const HOI = [
   ['Ai được dùng hai ứng dụng này?', 'Giảng viên Đại học Duy Tân. Các mẫu biểu, mã lớp và quy trình xuất file đều làm theo cách làm việc của trường. Vui lòng không chuyển bộ cài ra ngoài.'],
-  ['Dữ liệu sinh viên và đề thi nằm ở đâu?', 'Trên máy của bạn. Quản lý đề thi không kết nối Internet. Quản lý lớp học chỉ kết nối MyDTU khi bạn yêu cầu, và chỉ đưa lớp lên Google Drive của chính bạn khi bạn đăng nhập Google.'],
-  ['Ứng dụng có tự đẩy điểm hoặc đề lên MyDTU không?', 'Không tự ý. Quản lý lớp học gắn sẵn điểm vào trang nhập điểm, còn bạn tự bấm Upload Điểm và nhập mật khẩu. Quản lý đề thi chỉ tạo file để bạn tự tải lên.'],
+  ['Dữ liệu sinh viên và đề thi nằm ở đâu?', 'Trên máy của bạn. Quản lý đề thi không kết nối Internet. Quản lý lớp học chỉ kết nối MyDTU khi bạn yêu cầu, chỉ đưa lớp lên Google Drive của chính bạn khi bạn đăng nhập Google, và chỉ gửi email khi bạn bấm Gửi.'],
+  ['Ứng dụng có tự đẩy điểm hoặc đề lên MyDTU không?', 'Không tự ý. Với điểm, Quản lý lớp học gắn sẵn file, còn bạn tự bấm Upload Điểm và nhập mật khẩu. Với đề cương môn học, ứng dụng chỉ lưu sau khi bạn xem trước và bấm Lưu lên MyDTU. Quản lý đề thi chỉ tạo file để bạn tự tải lên.'],
+  ['Ứng dụng có đọc được hộp thư Gmail của tôi không?', 'Không. Quyền bạn cấp chỉ cho ứng dụng gửi thư. Ứng dụng chỉ gửi khi bạn bấm Gửi, mỗi sinh viên nhận một thư riêng.'],
   ['Ứng dụng có biết mật khẩu MyDTU của tôi không?', 'Không. Bạn đăng nhập trên trang của trường, trong cửa sổ riêng. Ứng dụng không đọc và không lưu mật khẩu.'],
   ['Cập nhật bản mới có mất dữ liệu không?', 'Không, khi bạn cài đè lên bản cũ. Bạn vẫn nên sao lưu trước.'],
 ];
@@ -288,20 +317,21 @@ export const DONG_NGHIA = [
   ['Android', 'điện thoại', 'mobile', 'apk', 'máy tính bảng'], ['tráo', 'trộn đề', 'xáo đề', 'đảo đề', 'mã đề'],
   ['Google Drive', 'đồng bộ', 'đám mây', 'cloud', 'đăng nhập'], ['dạy chung', 'dạy cùng', 'chia sẻ lớp', 'mời giảng viên'],
   ['nhập từ file', 'import'], ['xuất', 'export'], ['Word', 'docx'], ['Excel', 'xls', 'xlsx'], ['macOS', 'macbook', 'máy mac', 'apple'],
-  ['MyDTU', 'cổng trường', 'hệ thống của trường'], ['Upload Điểm', 'nộp điểm', 'nhập điểm lên hệ thống', 'đẩy điểm'], ['lịch dạy', 'thời khoá biểu', 'lịch học'],
+  ['MyDTU', 'cổng trường', 'hệ thống của trường'], ['email', 'gmail', 'thư', 'mail', 'nhắc nộp bài', 'thông báo cho sinh viên'], ['CLO', 'CONT', 'chuẩn đầu ra', 'nhập đề cương'], ['Upload Điểm', 'nộp điểm', 'nhập điểm lên hệ thống', 'đẩy điểm'], ['lịch dạy', 'thời khoá biểu', 'lịch học'],
   ['đề cương', 'syllabus', 'chương trình học', 'kế hoạch giảng dạy'], ['ẩn cột', 'thu gọn'], ['kéo thả', 'sắp xếp', 'đổi thứ tự'], ['tín chỉ', 'số TC'],
   ['khối lượng', 'kê giờ', 'giờ chuẩn', 'KL 05', 'KL 06'], ['điểm cộng', 'phát biểu', 'thưởng điểm'], ['trọng số', 'phần trăm', 'tỷ lệ'],
   ['cài đặt', 'cài', 'setup', 'install'], ['huỷ lớp', 'rút môn', 'nghỉ môn'], ['trùng', 'lặp câu', 'đạo đề'], ['in đề', 'in phát', 'phiếu làm bài'], ['chữ ký', 'HẾT', 'ngắt trang', 'dàn trang'],
   ['bảo mật', 'riêng tư', 'mật khẩu', 'mã hoá'], ['Hoàn tác', 'undo', 'bấm nhầm'], ['thay', 'đổi logo', 'sửa logo'],
 ];
-export const TIM_NHIEU = ['lấy lớp từ MyDTU', 'đưa điểm lên MyDTU', 'trộn đề', 'dạy chung', 'sổ đầu bài', 'sao lưu', 'cài trên Mac'];
+export const TIM_NHIEU = ['lấy lớp từ MyDTU', 'đưa điểm lên MyDTU', 'gửi email', 'trộn đề', 'dạy chung', 'sổ đầu bài', 'sao lưu', 'cài trên Mac'];
 
 // Trang riêng tư (rieng-tu.html): [tiêu đề, nội dung]
 export const RIENG = {
   'lop-hoc': `<p>Dữ liệu nằm trên máy của bạn và, nếu bạn đăng nhập Google, trên Google Drive của bạn. Điểm chỉ được gửi lên MyDTU khi bạn tự bấm lưu trên trang của trường. Người làm ứng dụng không có máy chủ và không nhận được dữ liệu nào.</p>
-<h3>Ứng dụng lưu những gì</h3><ul><li>Dữ liệu lớp bạn nhập: tên, mã và ngày sinh sinh viên, điểm danh, điểm, nhóm, nội dung buổi dạy.</li><li>Thông tin giảng viên để in lên sổ đầu bài và phiếu kê. Phần này chỉ lưu trên máy, trừ khi bạn tự gửi file đi.</li><li>Khi đăng nhập Google: địa chỉ Gmail và mã phiên đăng nhập, lưu trên máy bạn. Ứng dụng không biết mật khẩu Google của bạn.</li></ul>
-<h3>Kết nối MyDTU</h3><p>Bản Windows và macOS mở MyDTU trong một cửa sổ riêng khi bạn yêu cầu. Bạn đăng nhập trên trang của trường, ứng dụng không đọc và không lưu mật khẩu. Ứng dụng đọc danh sách lớp, sinh viên, lịch dạy, phòng, đề cương và điểm trên trang nhập điểm, rồi xử lý ngay trên máy bạn. Phiên đăng nhập có thể còn lại trên máy như ở trình duyệt, bạn đăng xuất MyDTU để kết thúc.</p>
-<h3>Dữ liệu trên Google Drive</h3><p>Ứng dụng chỉ xin quyền <code>drive.file</code>, để tạo thư mục “Quản lý lớp học”, lưu và đồng bộ các file lớp, chia sẻ lớp với người bạn mời và mở lớp người khác chia sẻ cho bạn. Ứng dụng không xem được các file khác trong Drive của bạn.</p>
+<h3>Ứng dụng lưu những gì</h3><ul><li>Dữ liệu lớp bạn nhập: tên, mã, ngày sinh và email sinh viên, thư đã gửi, điểm danh, điểm, nhóm, nội dung buổi dạy.</li><li>Thông tin giảng viên để in lên sổ đầu bài và phiếu kê. Phần này chỉ lưu trên máy, trừ khi bạn tự gửi file đi.</li><li>Khi đăng nhập Google: địa chỉ Gmail và mã phiên đăng nhập, lưu trên máy bạn. Ứng dụng không biết mật khẩu Google của bạn.</li></ul>
+<h3>Kết nối MyDTU</h3><p>Bản Windows và macOS mở MyDTU trong một cửa sổ riêng khi bạn yêu cầu. Bạn đăng nhập trên trang của trường, ứng dụng không đọc và không lưu mật khẩu. Ứng dụng đọc danh sách lớp, sinh viên, lịch dạy, phòng, đề cương và điểm trên trang nhập điểm, rồi xử lý ngay trên máy bạn. Đề cương môn học chỉ được lưu lên MyDTU sau khi bạn bấm nút lưu trong ứng dụng. Phiên đăng nhập có thể còn lại trên máy như ở trình duyệt, bạn đăng xuất MyDTU để kết thúc.</p>
+<h3>Gửi thư qua Gmail</h3><p>Khi bạn dùng tính năng gửi email, ứng dụng xin thêm quyền <code>gmail.send</code>. Quyền này chỉ cho gửi thư, không cho đọc hộp thư. Thư đi thẳng từ máy bạn qua Gmail tới sinh viên, có thể gồm chuyên cần và điểm của chính người đó nếu bạn chọn. Nội dung thư và người nhận được lưu cùng lớp học, nên người dạy chung lớp cũng xem được.</p>
+<h3>Dữ liệu trên Google Drive</h3><p>Với Drive, ứng dụng chỉ xin quyền <code>drive.file</code>, để tạo thư mục “Quản lý lớp học”, lưu và đồng bộ các file lớp, chia sẻ lớp với người bạn mời và mở lớp người khác chia sẻ cho bạn. Ứng dụng không xem được các file khác trong Drive của bạn.</p>
 <h3>Ai xem được dữ liệu</h3><p>Chỉ bạn và những người bạn mời dạy chung lớp. Người được mời xem và sửa được toàn bộ dữ liệu của lớp đó, và hai bên thấy địa chỉ Gmail của nhau. Dữ liệu không được bán, không dùng cho quảng cáo, không dùng để huấn luyện trí tuệ nhân tạo và không gửi cho bên nào ngoài những nơi nêu trên. Ứng dụng không thu thập số liệu sử dụng.</p>
 <h3>Xoá dữ liệu và rút quyền</h3><ul><li>Đăng xuất sẽ xoá phiên đăng nhập trên máy và yêu cầu Google huỷ quyền. Bạn cũng rút quyền được tại <a href="https://myaccount.google.com/permissions">trang tài khoản Google</a>.</li><li>File trên Drive vẫn còn sau khi đăng xuất. Bạn xoá chúng trong Google Drive như file bình thường.</li><li>Hãy lưu bản sao trước khi gỡ ứng dụng nếu còn cần dữ liệu.</li></ul>
 <p>Việc dùng và chuyển thông tin nhận từ Google API tuân theo <a href="https://developers.google.com/terms/api-services-user-data-policy">Chính sách dữ liệu người dùng của Google API Services</a>, gồm cả yêu cầu Limited Use.</p>`,
@@ -315,6 +345,6 @@ export const RIENG = {
 
 // Điểm mới theo phiên bản, mới nhất ở trên: [phiên bản, [điểm mới…]]
 export const MOI = {
-  'lop-hoc': [['1.3.1', ['<a href="blog/lay-tu-mydtu.html">Lấy lớp từ MyDTU</a>: sinh viên, lịch dạy, phòng và đề cương của cả học kỳ (Windows, macOS).', '<a href="blog/dua-diem-mydtu.html">Đưa điểm lên MyDTU</a> cho một hoặc nhiều lớp, có đối chiếu sau khi lưu (Windows, macOS).', 'Địa điểm ngoài các cơ sở của trường được giữ nguyên tên trong sổ đầu bài.']], ['1.2.1', ['Sổ đầu bài lấy từ đề cương cho chọn <a href="blog/lay-tu-de-cuong.html">chỉ ghi chương hoặc ghi nội dung của chương</a>. Mỗi trang sổ in vừa một tờ.', 'Phiếu kê KL 05 cộng sẵn tổng sinh viên, giờ quy định và giờ thực tế ở mỗi bảng.', 'Lớp không dùng điểm cộng thì bảng điểm và file xuất ra không còn cột này.']], ['1.2.0', ['<a href="blog/lay-tu-de-cuong.html">Lấy cột điểm và nội dung sổ đầu bài</a> từ file Word đề cương môn học. Lớp sau cùng môn tự dùng lại.', 'Tự điền tên môn, loại hình và số tín chỉ theo mã lớp. Giờ quy định tính theo tín chỉ.', 'Kéo thả để đổi thứ tự lớp, ẩn hiện cột lớp học bằng Ctrl+B (Mac: ⌘B).', 'Lớp mới mặc định không miễn lần nghỉ nào và chưa chọn cột nhận điểm cộng. Lớp đã tạo giữ nguyên quy định.']], ['1.1.0', ['Có sẵn mẫu sổ đầu bài mới của trường, cột nội dung bài giảng rộng hơn.', 'Phiếu kê khối lượng in vừa một trang A4, giờ quy định tự về 15, 30, 45.', 'Bảng điểm in đậm các cột chính để dễ đọc.']]],
+  'lop-hoc': [['1.5.2', ['<a href="blog/gui-email.html">Gửi email cho sinh viên</a> từ Gmail của bạn: cả lớp, theo nhóm, nhóm trưởng hoặc người vắng. Có mẫu tổng kết cuối môn kèm chuyên cần và bảng điểm của từng người.', '<a href="blog/dua-de-cuong-mydtu.html">Đưa đề cương môn học lên MyDTU</a> từ file Word cho các lớp cùng môn (Windows, macOS).', 'Dán danh sách nhóm kèm email, đề tài và nhóm trưởng trong một lần.', 'Lấy từ MyDTU đọc phòng của từng buổi và báo chỗ lịch khác nhau.']], ['1.3.1', ['<a href="blog/lay-tu-mydtu.html">Lấy lớp từ MyDTU</a>: sinh viên, lịch dạy, phòng và đề cương của cả học kỳ (Windows, macOS).', '<a href="blog/dua-diem-mydtu.html">Đưa điểm lên MyDTU</a> cho một hoặc nhiều lớp, có đối chiếu sau khi lưu (Windows, macOS).', 'Địa điểm ngoài các cơ sở của trường được giữ nguyên tên trong sổ đầu bài.']], ['1.2.1', ['Sổ đầu bài lấy từ đề cương cho chọn <a href="blog/lay-tu-de-cuong.html">chỉ ghi chương hoặc ghi nội dung của chương</a>. Mỗi trang sổ in vừa một tờ.', 'Phiếu kê KL 05 cộng sẵn tổng sinh viên, giờ quy định và giờ thực tế ở mỗi bảng.', 'Lớp không dùng điểm cộng thì bảng điểm và file xuất ra không còn cột này.']], ['1.2.0', ['<a href="blog/lay-tu-de-cuong.html">Lấy cột điểm và nội dung sổ đầu bài</a> từ file Word đề cương môn học. Lớp sau cùng môn tự dùng lại.', 'Tự điền tên môn, loại hình và số tín chỉ theo mã lớp. Giờ quy định tính theo tín chỉ.', 'Kéo thả để đổi thứ tự lớp, ẩn hiện cột lớp học bằng Ctrl+B (Mac: ⌘B).', 'Lớp mới mặc định không miễn lần nghỉ nào và chưa chọn cột nhận điểm cộng. Lớp đã tạo giữ nguyên quy định.']], ['1.1.0', ['Có sẵn mẫu sổ đầu bài mới của trường, cột nội dung bài giảng rộng hơn.', 'Phiếu kê khối lượng in vừa một trang A4, giờ quy định tự về 15, 30, 45.', 'Bảng điểm in đậm các cột chính để dễ đọc.']]],
   'de-thi': [['1.4.2', ['<a href="blog/xuat-de-word.html">Phiếu làm bài</a> lấp đầy đến cuối trang 3, đề luôn bắt đầu ở trang 4.', 'Chữ “HẾT”, lưu ý và chữ ký luôn nằm chung một trang, không còn bị tách rời câu hỏi cuối.', 'Đề được dùng tài liệu thì ghi được <a href="blog/tao-de.html">tên tài liệu</a>, in ngay trong dòng lưu ý cuối đề.', 'Mẫu Word riêng của bạn vẫn dùng được, không phải làm lại.']], ['1.4.1', ['Bộ cài nhẹ hơn. Bản macOS tách riêng cho chip Apple và chip Intel.', 'Tính năng giữ nguyên như bản 1.4.0. Cài đè lên bản cũ, dữ liệu không đổi.']]],
 };

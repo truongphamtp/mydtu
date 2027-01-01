@@ -72,12 +72,12 @@ ${Object.entries(APP).map(([k, a]) => `<div class="${k}"><img class="ico" src="a
 <section class="band"><div><h2>Cả học kỳ trong hai ứng dụng</h2>
 <ol class="term">
 <li><b>Đầu kỳ</b><a href="blog/lay-tu-mydtu.html">Lấy lớp từ MyDTU</a><a href="blog/chia-nhom.html">Chia nhóm</a><a href="blog/quy-dinh-chuyen-can.html">Đặt quy định chuyên cần</a></li>
-<li><b>Mỗi buổi dạy</b><a href="blog/diem-danh.html">Điểm danh, cộng điểm</a><a href="blog/dung-tren-android.html">Dùng điện thoại trên lớp</a></li>
+<li><b>Mỗi buổi dạy</b><a href="blog/diem-danh.html">Điểm danh, cộng điểm</a><a href="blog/dung-tren-android.html">Dùng điện thoại trên lớp</a><a href="blog/gui-email.html">Gửi email cho sinh viên</a></li>
 <li class="d"><b>Trước kỳ thi</b><a href="blog/ngan-hang-cau-hoi.html">Bổ sung ngân hàng câu hỏi</a><a href="blog/tao-de.html">Bốc đề theo dạng</a><a href="blog/xuat-de-word.html">Xuất bốn mã đề</a></li>
 <li><b>Cuối kỳ</b><a href="blog/dua-diem-mydtu.html">Đưa điểm lên MyDTU</a><a href="blog/so-dau-bai.html">In sổ đầu bài</a><a href="blog/phieu-ke-khoi-luong.html">Kê khối lượng</a></li>
 </ol></div></section>
 <section class="band soft"><div><div class="head"><h2>Bắt đầu từ các bài này</h2><a href="blog/index.html">Xem cả ${BAI.length} bài</a></div>
-<div class="posts">${['lay-tu-mydtu', 'dua-diem-mydtu', 'tao-de'].map((m) => the(bai(m), g)).join('')}</div></div></section>
+<div class="posts">${['lay-tu-mydtu', 'gui-email', 'tao-de'].map((m) => the(bai(m), g)).join('')}</div></div></section>
 <section class="band"><div class="two"><h2>Câu hỏi thường gặp</h2><div>${HOI.map(([h, d]) => `<details id="${neo(h)}"><summary>${h}</summary><p>${d}</p></details>`).join('')}</div></div></section>`,
 });
 
@@ -87,7 +87,7 @@ for (const [k, a] of Object.entries(APP)) {
     file: `${k}.html`, ten: a.ten, tom: `${a.ten}: ${a.tom}`, dang: `${k}.html`, lop: k,
     than: (g) => `<section class="band hero"><div><img class="ico" src="anh/${a.icon}" alt=""><h1>${a.ten}</h1><p>${a.tom}</p><p class="act"><a class="btn" href="tai-ve.html">${DANG_KY && Object.values(TAI[k]).some(Boolean) ? `Tải bản ${a.ban}` : 'Cách cài đặt'}</a><a href="blog/${ds[0].ma}.html">Bắt đầu sử dụng</a></p><p class="os">${Object.values(a.he).map((x) => x.split('. ')[0]).join('. ')}.</p></div></section>
 ${TINH_NANG[k].map(([t, m, f, c, b]) => `<section class="band feat"><div><div><h2>${t}</h2><p>${m}</p><a href="blog/${bai(b).ma}.html">Hướng dẫn: ${bai(b).ten}</a></div><figure><a href="anh/${f}.webp"><img src="anh/${f}.webp" alt="${c}" loading="lazy"></a></figure></div></section>`).join('\n')}
-${k === 'lop-hoc' ? `<section class="band soft"><div class="mob"><div><h2>Mang theo lớp trên điện thoại</h2><p>Điểm danh và nhập điểm ngay trên lớp, bố cục riêng cho màn hình nhỏ. Lấy lớp và đưa điểm lên MyDTU thì làm trên máy tính, đăng nhập Google để hai máy luôn khớp nhau.</p><a href="blog/dung-tren-android.html">Hướng dẫn: ${bai('dung-tren-android').ten}</a></div><div class="phones"><figure><img src="anh/and-diem-danh.webp" alt="Điểm danh trên điện thoại"></figure><figure><img src="anh/and-lop.webp" alt="Danh sách lớp trên điện thoại"></figure></div></div></section>` : `<section class="band soft"><div class="two"><h2>Không kết nối Internet</h2><div><p>Câu hỏi, đáp án và đề chỉ nằm trên máy của bạn. Ứng dụng không cần tài khoản và không gửi dữ liệu đi đâu. Dữ liệu và bản sao lưu không được mã hoá, nên hãy đặt mật khẩu cho máy.</p><a href="blog/chuyen-may-de-thi.html">Hướng dẫn: ${bai('chuyen-may-de-thi').ten}</a></div></div></section>`}
+${k === 'lop-hoc' ? `<section class="band soft"><div class="mob"><div><h2>Mang theo lớp trên điện thoại</h2><p>Điểm danh và nhập điểm ngay trên lớp, bố cục riêng cho màn hình nhỏ. Các việc với MyDTU thì làm trên máy tính, đăng nhập Google để hai máy luôn khớp nhau.</p><a href="blog/dung-tren-android.html">Hướng dẫn: ${bai('dung-tren-android').ten}</a></div><div class="phones"><figure><img src="anh/and-diem-danh.webp" alt="Điểm danh trên điện thoại"></figure><figure><img src="anh/and-lop.webp" alt="Danh sách lớp trên điện thoại"></figure></div></div></section>` : `<section class="band soft"><div class="two"><h2>Không kết nối Internet</h2><div><p>Câu hỏi, đáp án và đề chỉ nằm trên máy của bạn. Ứng dụng không cần tài khoản và không gửi dữ liệu đi đâu. Dữ liệu và bản sao lưu không được mã hoá, nên hãy đặt mật khẩu cho máy.</p><a href="blog/chuyen-may-de-thi.html">Hướng dẫn: ${bai('chuyen-may-de-thi').ten}</a></div></div></section>`}
 <section class="band"><div><h2>Tất cả bài hướng dẫn</h2><ul class="list">${ds.map((b) => `<li><a href="blog/${b.ma}.html">${b.ten}</a><span>${b.tom}</span></li>`).join('')}</ul><p class="mute">Ảnh chụp dùng dữ liệu minh hoạ.</p></div></section>`,
   });
 }
